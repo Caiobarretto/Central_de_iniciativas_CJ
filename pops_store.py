@@ -70,6 +70,7 @@ def setup(connect):
    'CREATE TABLE IF NOT EXISTS cj_pops_reads (version_id TEXT NOT NULL,email TEXT NOT NULL,created DOUBLE PRECISION NOT NULL,PRIMARY KEY(version_id,email))',
    'CREATE TABLE IF NOT EXISTS cj_pops_progress (version_id TEXT NOT NULL,email TEXT NOT NULL,data TEXT NOT NULL,revision INTEGER NOT NULL,updated DOUBLE PRECISION NOT NULL,PRIMARY KEY(version_id,email))',
    'CREATE TABLE IF NOT EXISTS cj_pops_csrf (token_hash TEXT PRIMARY KEY,email TEXT NOT NULL,expires DOUBLE PRECISION NOT NULL)',
+   'CREATE TABLE IF NOT EXISTS cj_pops_deletions (pop_id TEXT PRIMARY KEY,title TEXT NOT NULL,actor TEXT NOT NULL,note TEXT NOT NULL,created DOUBLE PRECISION NOT NULL,version_count INTEGER NOT NULL)',
    'CREATE INDEX IF NOT EXISTS cj_pops_version_pop ON cj_pops_versions(pop_id)',
    'CREATE INDEX IF NOT EXISTS cj_pops_audit_pop ON cj_pops_audit(pop_id,created)',
    'CREATE INDEX IF NOT EXISTS cj_pops_file_pop ON cj_pops_files(pop_id)']:
@@ -78,7 +79,7 @@ def setup(connect):
  with connect() as c:
   lock(c)
   # One-time seed. A new deployment never restores or replaces edited content.
-  if c.execute('SELECT id FROM cj_pops_documents WHERE id=?',('coordenacao-procuracoes-subs',)).fetchone():return
+  if c.execute('SELECT id FROM cj_pops_documents WHERE id=?',('coordenacao-procuracoes-subs',)).fetchone() or c.execute('SELECT pop_id FROM cj_pops_deletions WHERE pop_id=?',('coordenacao-procuracoes-subs',)).fetchone():return
   for identifier,name in [('coordenacao','Coordenação'),('nac','NAC'),('pauta','Pauta'),('publicacoes','Publicações'),('cadastro','Cadastro'),('piscina','Tratamento de Piscina'),('correspondentes','Gestão de Correspondentes')]:c.execute('INSERT INTO cj_pops_nuclei VALUES (?,?,?,?) ON CONFLICT (id) DO NOTHING',(identifier,name,'[]','[]'))
   pop='coordenacao-procuracoes-subs';content=imported(c,pop,(ROOT/'coordenacao-original.docx').read_bytes(),'POP.CJ.COORD - Elaboração de Procurações e Subs.docx','coordenacao',{'email':'importacao-inicial'},True)
   ver=insertver(c,pop,1,content,'importacao-inicial');c.execute('INSERT INTO cj_pops_documents VALUES (?,?,?,1,0)',(pop,None,ver));audit(c,pop,'importacao-inicial','imported',{'source':'POP da Coordenação','status':'draft'});bump(c)
@@ -213,6 +214,24 @@ def mutate(connect,user,admin,p):
   elif action=='revise':
    require(access['edit'] and not doc['working'] and doc['published'] and not doc['archived'],'Já existe uma revisão em andamento ou este POP não está publicado.')
    content=json.loads(dumps(v['content']));content['changeSummary']='';vid=insertver(c,pop,v['number']+1,content,user['email']);c.execute('UPDATE cj_pops_documents SET working_id=? WHERE id=?',(vid,pop));audit(c,pop,user['email'],'revision_started',{'version':v['number']+1})
+  elif action=='delete':
+   require(admin,'Somente um admin com permissão de POPs e sessão administrativa pode excluir procedimentos.')
+   require(p.get('confirmation')=='EXCLUIR' and p.get('deleteAllVersions') is True,'Digite EXCLUIR e confirme a exclusão de todas as versões.',400)
+   note=text(p.get('note',''),3000)
+   if len(note)<10:raise Problem('Informe o motivo da exclusão com pelo menos 10 caracteres.')
+   count=c.execute('SELECT COUNT(*) FROM cj_pops_versions WHERE pop_id=?',(pop,)).fetchone()[0]
+   # Delete only records belonging to this POP, in the same locked transaction.
+   c.execute('DELETE FROM cj_pops_reads WHERE version_id IN (SELECT id FROM cj_pops_versions WHERE pop_id=?)',(pop,))
+   c.execute('DELETE FROM cj_pops_progress WHERE version_id IN (SELECT id FROM cj_pops_versions WHERE pop_id=?)',(pop,))
+   c.execute('DELETE FROM cj_pops_files WHERE pop_id=?',(pop,))
+   c.execute('DELETE FROM cj_pops_versions WHERE pop_id=?',(pop,))
+   c.execute('DELETE FROM cj_pops_documents WHERE id=?',(pop,))
+   c.execute('DELETE FROM cj_pops_audit WHERE pop_id=?',(pop,))
+   # The compact deletion record also prevents the initial seed from returning on deploy.
+   c.execute('INSERT INTO cj_pops_deletions VALUES (?,?,?,?,?,?)',(pop,v['content']['title'],user['email'],note,time.time(),count))
+   audit(c,pop,user['email'],'deleted',{'title':v['content']['title'],'versions':count,'note':note})
+   bump(c)
+   return {'ok':True,'id':pop,'deleted':True,'versions':count}
   elif action in ('archive','restore'):
    require(admin,'Somente um admin com permissão de POPs pode arquivar ou restaurar.');note=text(p.get('note',''),3000)
    if len(note)<10:raise Problem('Informe o motivo com pelo menos 10 caracteres.')
