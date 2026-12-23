@@ -1,0 +1,1441 @@
+{
+  "title": "Escala de lugares · Rua da Hora",
+  "sourceName": "PROPOSTA ESCALA - REVISADO 1  -  com os nomes (1).pptx",
+  "sourceSha256": "9943c8834d206b68ef2abc588e6d64c94dc731bc78b3b9a6332e9b6ca2c94673",
+  "canvas": {
+    "width": 1400,
+    "height": 520
+  },
+  "days": [
+    {
+      "weekday": 1,
+      "label": "Segunda-feira",
+      "seats": [
+        {
+          "id": "P01",
+          "name": "Parede superior · posição 1",
+          "x": 190.8,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": ""
+        },
+        {
+          "id": "P02",
+          "name": "Parede superior · posição 2",
+          "x": 298.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "JADIELLE"
+        },
+        {
+          "id": "P03",
+          "name": "Parede superior · posição 3",
+          "x": 404.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "INGRID V"
+        },
+        {
+          "id": "P04",
+          "name": "Parede superior · posição 4",
+          "x": 504.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "DEBORAH"
+        },
+        {
+          "id": "P05",
+          "name": "Parede superior · posição 5",
+          "x": 608.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "EST. AUD"
+        },
+        {
+          "id": "P06",
+          "name": "Parede superior · posição 6",
+          "x": 714.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": ""
+        },
+        {
+          "id": "P07",
+          "name": "Parede superior · posição 7",
+          "x": 1033.6,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "CLARA /LAYLA"
+        },
+        {
+          "id": "P08",
+          "name": "Parede superior · posição 8",
+          "x": 1136.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "THALITA"
+        },
+        {
+          "id": "P09",
+          "name": "Parede superior · posição 9",
+          "x": 1242.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "THAI"
+        },
+        {
+          "id": "I1-E1",
+          "name": "Ilha 1 · esquerda · posição 1",
+          "x": 382.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DANI"
+        },
+        {
+          "id": "I1-E2",
+          "name": "Ilha 1 · esquerda · posição 2",
+          "x": 382.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-E3",
+          "name": "Ilha 1 · esquerda · posição 3",
+          "x": 382.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "RAY"
+        },
+        {
+          "id": "I1-D1",
+          "name": "Ilha 1 · direita · posição 1",
+          "x": 446.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "LETICIA"
+        },
+        {
+          "id": "I1-D2",
+          "name": "Ilha 1 · direita · posição 2",
+          "x": 446.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-D3",
+          "name": "Ilha 1 · direita · posição 3",
+          "x": 446.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CAIO"
+        },
+        {
+          "id": "I2-E1",
+          "name": "Ilha 2 · esquerda · posição 1",
+          "x": 705.6,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JOÃO"
+        },
+        {
+          "id": "I2-E2",
+          "name": "Ilha 2 · esquerda · posição 2",
+          "x": 705.6,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I2-E3",
+          "name": "Ilha 2 · esquerda · posição 3",
+          "x": 705.6,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "ALAN"
+        },
+        {
+          "id": "I2-D1",
+          "name": "Ilha 2 · direita · posição 1",
+          "x": 764.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DAPHINNY"
+        },
+        {
+          "id": "I2-D2",
+          "name": "Ilha 2 · direita · posição 2",
+          "x": 764.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I2-D3",
+          "name": "Ilha 2 · direita · posição 3",
+          "x": 764.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "INGRID D"
+        },
+        {
+          "id": "I3-E1",
+          "name": "Ilha 3 · esquerda · posição 1",
+          "x": 1028.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CRIS"
+        },
+        {
+          "id": "I3-E2",
+          "name": "Ilha 3 · esquerda · posição 2",
+          "x": 1028.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I3-E3",
+          "name": "Ilha 3 · esquerda · posição 3",
+          "x": 1028.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "KARLLA"
+        },
+        {
+          "id": "I3-D1",
+          "name": "Ilha 3 · direita · posição 1",
+          "x": 1088.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "RAFA"
+        },
+        {
+          "id": "I3-D2",
+          "name": "Ilha 3 · direita · posição 2",
+          "x": 1088.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I3-D3",
+          "name": "Ilha 3 · direita · posição 3",
+          "x": 1088.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JESSICA"
+        },
+        {
+          "id": "L01",
+          "name": "Parede lateral direita · posição 1",
+          "x": 1367.2,
+          "y": 86.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "STELA"
+        },
+        {
+          "id": "L02",
+          "name": "Parede lateral direita · posição 2",
+          "x": 1367.2,
+          "y": 192.4,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "ARI"
+        },
+        {
+          "id": "L03",
+          "name": "Parede lateral direita · posição 3",
+          "x": 1367.2,
+          "y": 294.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "ESTER"
+        },
+        {
+          "id": "L04",
+          "name": "Parede lateral direita · posição 4",
+          "x": 1367.2,
+          "y": 398.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "WELL"
+        }
+      ]
+    },
+    {
+      "weekday": 2,
+      "label": "Terça-feira",
+      "seats": [
+        {
+          "id": "P01",
+          "name": "Parede superior · posição 1",
+          "x": 190.8,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P02",
+          "name": "Parede superior · posição 2",
+          "x": 298.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P03",
+          "name": "Parede superior · posição 3",
+          "x": 404.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P04",
+          "name": "Parede superior · posição 4",
+          "x": 504.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P05",
+          "name": "Parede superior · posição 5",
+          "x": 608.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P06",
+          "name": "Parede superior · posição 6",
+          "x": 714.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P07",
+          "name": "Parede superior · posição 7",
+          "x": 1033.6,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P08",
+          "name": "Parede superior · posição 8",
+          "x": 1136.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P09",
+          "name": "Parede superior · posição 9",
+          "x": 1242.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "I1-E1",
+          "name": "Ilha 1 · esquerda · posição 1",
+          "x": 382.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DANI"
+        },
+        {
+          "id": "I1-E2",
+          "name": "Ilha 1 · esquerda · posição 2",
+          "x": 382.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-E3",
+          "name": "Ilha 1 · esquerda · posição 3",
+          "x": 382.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "RAY"
+        },
+        {
+          "id": "I1-D1",
+          "name": "Ilha 1 · direita · posição 1",
+          "x": 446.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-D2",
+          "name": "Ilha 1 · direita · posição 2",
+          "x": 446.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-D3",
+          "name": "Ilha 1 · direita · posição 3",
+          "x": 446.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CAIO"
+        },
+        {
+          "id": "I2-E1",
+          "name": "Ilha 2 · esquerda · posição 1",
+          "x": 705.6,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CLARA LAILA"
+        },
+        {
+          "id": "I2-E2",
+          "name": "Ilha 2 · esquerda · posição 2",
+          "x": 705.6,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I2-E3",
+          "name": "Ilha 2 · esquerda · posição 3",
+          "x": 705.6,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "THALYTA"
+        },
+        {
+          "id": "I2-D1",
+          "name": "Ilha 2 · direita · posição 1",
+          "x": 764.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "THAI"
+        },
+        {
+          "id": "I2-D2",
+          "name": "Ilha 2 · direita · posição 2",
+          "x": 764.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "EST AUD"
+        },
+        {
+          "id": "I2-D3",
+          "name": "Ilha 2 · direita · posição 3",
+          "x": 764.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "INGRID D"
+        },
+        {
+          "id": "I3-E1",
+          "name": "Ilha 3 · esquerda · posição 1",
+          "x": 1028.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CRIS"
+        },
+        {
+          "id": "I3-E2",
+          "name": "Ilha 3 · esquerda · posição 2",
+          "x": 1028.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I3-E3",
+          "name": "Ilha 3 · esquerda · posição 3",
+          "x": 1028.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "KARLLA"
+        },
+        {
+          "id": "I3-D1",
+          "name": "Ilha 3 · direita · posição 1",
+          "x": 1088.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "RAFA"
+        },
+        {
+          "id": "I3-D2",
+          "name": "Ilha 3 · direita · posição 2",
+          "x": 1088.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I3-D3",
+          "name": "Ilha 3 · direita · posição 3",
+          "x": 1088.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JESSICA"
+        },
+        {
+          "id": "L01",
+          "name": "Parede lateral direita · posição 1",
+          "x": 1367.2,
+          "y": 86.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "STELA"
+        },
+        {
+          "id": "L02",
+          "name": "Parede lateral direita · posição 2",
+          "x": 1367.2,
+          "y": 192.4,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "ARI"
+        },
+        {
+          "id": "L03",
+          "name": "Parede lateral direita · posição 3",
+          "x": 1367.2,
+          "y": 294.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "ESTER"
+        },
+        {
+          "id": "L04",
+          "name": "Parede lateral direita · posição 4",
+          "x": 1367.2,
+          "y": 398.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "WELL"
+        }
+      ]
+    },
+    {
+      "weekday": 3,
+      "label": "Quarta-feira",
+      "seats": [
+        {
+          "id": "P01",
+          "name": "Parede superior · posição 1",
+          "x": 190.8,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P02",
+          "name": "Parede superior · posição 2",
+          "x": 298.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P03",
+          "name": "Parede superior · posição 3",
+          "x": 404.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P04",
+          "name": "Parede superior · posição 4",
+          "x": 504.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P05",
+          "name": "Parede superior · posição 5",
+          "x": 608.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P06",
+          "name": "Parede superior · posição 6",
+          "x": 714.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P07",
+          "name": "Parede superior · posição 7",
+          "x": 1033.6,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P08",
+          "name": "Parede superior · posição 8",
+          "x": 1136.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P09",
+          "name": "Parede superior · posição 9",
+          "x": 1242.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "I1-E1",
+          "name": "Ilha 1 · esquerda · posição 1",
+          "x": 382.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DANI"
+        },
+        {
+          "id": "I1-E2",
+          "name": "Ilha 1 · esquerda · posição 2",
+          "x": 382.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-E3",
+          "name": "Ilha 1 · esquerda · posição 3",
+          "x": 382.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "RAY"
+        },
+        {
+          "id": "I1-D1",
+          "name": "Ilha 1 · direita · posição 1",
+          "x": 446.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "LETICIA"
+        },
+        {
+          "id": "I1-D2",
+          "name": "Ilha 1 · direita · posição 2",
+          "x": 446.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-D3",
+          "name": "Ilha 1 · direita · posição 3",
+          "x": 446.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CAIO"
+        },
+        {
+          "id": "I2-E1",
+          "name": "Ilha 2 · esquerda · posição 1",
+          "x": 705.6,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "INGRID V"
+        },
+        {
+          "id": "I2-E2",
+          "name": "Ilha 2 · esquerda · posição 2",
+          "x": 705.6,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JOÃO"
+        },
+        {
+          "id": "I2-E3",
+          "name": "Ilha 2 · esquerda · posição 3",
+          "x": 705.6,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "ALAN"
+        },
+        {
+          "id": "I2-D1",
+          "name": "Ilha 2 · direita · posição 1",
+          "x": 764.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JADIELLE"
+        },
+        {
+          "id": "I2-D2",
+          "name": "Ilha 2 · direita · posição 2",
+          "x": 764.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I2-D3",
+          "name": "Ilha 2 · direita · posição 3",
+          "x": 764.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DAHPINNY"
+        },
+        {
+          "id": "I3-E1",
+          "name": "Ilha 3 · esquerda · posição 1",
+          "x": 1028.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CRIS"
+        },
+        {
+          "id": "I3-E2",
+          "name": "Ilha 3 · esquerda · posição 2",
+          "x": 1028.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I3-E3",
+          "name": "Ilha 3 · esquerda · posição 3",
+          "x": 1028.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "KARLLA"
+        },
+        {
+          "id": "I3-D1",
+          "name": "Ilha 3 · direita · posição 1",
+          "x": 1088.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DEBORAH"
+        },
+        {
+          "id": "I3-D2",
+          "name": "Ilha 3 · direita · posição 2",
+          "x": 1088.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "EST AUD"
+        },
+        {
+          "id": "I3-D3",
+          "name": "Ilha 3 · direita · posição 3",
+          "x": 1088.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "THAI"
+        },
+        {
+          "id": "L01",
+          "name": "Parede lateral direita · posição 1",
+          "x": 1367.2,
+          "y": 86.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "STELA"
+        },
+        {
+          "id": "L02",
+          "name": "Parede lateral direita · posição 2",
+          "x": 1367.2,
+          "y": 192.4,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "ARI"
+        },
+        {
+          "id": "L03",
+          "name": "Parede lateral direita · posição 3",
+          "x": 1367.2,
+          "y": 294.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "ESTER"
+        },
+        {
+          "id": "L04",
+          "name": "Parede lateral direita · posição 4",
+          "x": 1367.2,
+          "y": 398.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "WELL"
+        }
+      ]
+    },
+    {
+      "weekday": 4,
+      "label": "Quinta-feira",
+      "seats": [
+        {
+          "id": "P01",
+          "name": "Parede superior · posição 1",
+          "x": 190.8,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P02",
+          "name": "Parede superior · posição 2",
+          "x": 298.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P03",
+          "name": "Parede superior · posição 3",
+          "x": 404.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P04",
+          "name": "Parede superior · posição 4",
+          "x": 504.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P05",
+          "name": "Parede superior · posição 5",
+          "x": 608.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P06",
+          "name": "Parede superior · posição 6",
+          "x": 714.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P07",
+          "name": "Parede superior · posição 7",
+          "x": 1033.6,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P08",
+          "name": "Parede superior · posição 8",
+          "x": 1136.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P09",
+          "name": "Parede superior · posição 9",
+          "x": 1242.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "I1-E1",
+          "name": "Ilha 1 · esquerda · posição 1",
+          "x": 382.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DANI"
+        },
+        {
+          "id": "I1-E2",
+          "name": "Ilha 1 · esquerda · posição 2",
+          "x": 382.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-E3",
+          "name": "Ilha 1 · esquerda · posição 3",
+          "x": 382.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "RAY"
+        },
+        {
+          "id": "I1-D1",
+          "name": "Ilha 1 · direita · posição 1",
+          "x": 446.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "LETICIA"
+        },
+        {
+          "id": "I1-D2",
+          "name": "Ilha 1 · direita · posição 2",
+          "x": 446.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-D3",
+          "name": "Ilha 1 · direita · posição 3",
+          "x": 446.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CAIO"
+        },
+        {
+          "id": "I2-E1",
+          "name": "Ilha 2 · esquerda · posição 1",
+          "x": 705.6,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "INGRID V"
+        },
+        {
+          "id": "I2-E2",
+          "name": "Ilha 2 · esquerda · posição 2",
+          "x": 705.6,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JOÃO"
+        },
+        {
+          "id": "I2-E3",
+          "name": "Ilha 2 · esquerda · posição 3",
+          "x": 705.6,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "ALAN"
+        },
+        {
+          "id": "I2-D1",
+          "name": "Ilha 2 · direita · posição 1",
+          "x": 764.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JADIELLE"
+        },
+        {
+          "id": "I2-D2",
+          "name": "Ilha 2 · direita · posição 2",
+          "x": 764.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I2-D3",
+          "name": "Ilha 2 · direita · posição 3",
+          "x": 764.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DAHPINNY"
+        },
+        {
+          "id": "I3-E1",
+          "name": "Ilha 3 · esquerda · posição 1",
+          "x": 1028.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CRIS"
+        },
+        {
+          "id": "I3-E2",
+          "name": "Ilha 3 · esquerda · posição 2",
+          "x": 1028.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I3-E3",
+          "name": "Ilha 3 · esquerda · posição 3",
+          "x": 1028.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "KARLLA"
+        },
+        {
+          "id": "I3-D1",
+          "name": "Ilha 3 · direita · posição 1",
+          "x": 1088.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DEBORAH"
+        },
+        {
+          "id": "I3-D2",
+          "name": "Ilha 3 · direita · posição 2",
+          "x": 1088.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I3-D3",
+          "name": "Ilha 3 · direita · posição 3",
+          "x": 1088.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JESSICA"
+        },
+        {
+          "id": "L01",
+          "name": "Parede lateral direita · posição 1",
+          "x": 1367.2,
+          "y": 86.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "CLARA LAILA"
+        },
+        {
+          "id": "L02",
+          "name": "Parede lateral direita · posição 2",
+          "x": 1367.2,
+          "y": 192.4,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "THALYTA"
+        },
+        {
+          "id": "L03",
+          "name": "Parede lateral direita · posição 3",
+          "x": 1367.2,
+          "y": 294.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "INGRID D"
+        },
+        {
+          "id": "L04",
+          "name": "Parede lateral direita · posição 4",
+          "x": 1367.2,
+          "y": 398.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "RAFA"
+        }
+      ]
+    },
+    {
+      "weekday": 5,
+      "label": "Sexta-feira",
+      "seats": [
+        {
+          "id": "P01",
+          "name": "Parede superior · posição 1",
+          "x": 190.8,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P02",
+          "name": "Parede superior · posição 2",
+          "x": 298.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P03",
+          "name": "Parede superior · posição 3",
+          "x": 404.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P04",
+          "name": "Parede superior · posição 4",
+          "x": 504.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P05",
+          "name": "Parede superior · posição 5",
+          "x": 608.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P06",
+          "name": "Parede superior · posição 6",
+          "x": 714.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P07",
+          "name": "Parede superior · posição 7",
+          "x": 1033.6,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P08",
+          "name": "Parede superior · posição 8",
+          "x": 1136.0,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "P09",
+          "name": "Parede superior · posição 9",
+          "x": 1242.4,
+          "y": 42.0,
+          "w": 99,
+          "h": 30,
+          "sourceLabel": "SJ"
+        },
+        {
+          "id": "I1-E1",
+          "name": "Ilha 1 · esquerda · posição 1",
+          "x": 382.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DANI"
+        },
+        {
+          "id": "I1-E2",
+          "name": "Ilha 1 · esquerda · posição 2",
+          "x": 382.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": ""
+        },
+        {
+          "id": "I1-E3",
+          "name": "Ilha 1 · esquerda · posição 3",
+          "x": 382.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "RAY"
+        },
+        {
+          "id": "I1-D1",
+          "name": "Ilha 1 · direita · posição 1",
+          "x": 446.4,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "LETICIA"
+        },
+        {
+          "id": "I1-D2",
+          "name": "Ilha 1 · direita · posição 2",
+          "x": 446.4,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "EST AUD"
+        },
+        {
+          "id": "I1-D3",
+          "name": "Ilha 1 · direita · posição 3",
+          "x": 446.4,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CAIO"
+        },
+        {
+          "id": "I2-E1",
+          "name": "Ilha 2 · esquerda · posição 1",
+          "x": 705.6,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "INGRID V"
+        },
+        {
+          "id": "I2-E2",
+          "name": "Ilha 2 · esquerda · posição 2",
+          "x": 705.6,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JOÃO"
+        },
+        {
+          "id": "I2-E3",
+          "name": "Ilha 2 · esquerda · posição 3",
+          "x": 705.6,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "ALAN"
+        },
+        {
+          "id": "I2-D1",
+          "name": "Ilha 2 · direita · posição 1",
+          "x": 764.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JADIELLE"
+        },
+        {
+          "id": "I2-D2",
+          "name": "Ilha 2 · direita · posição 2",
+          "x": 764.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DEBORAH"
+        },
+        {
+          "id": "I2-D3",
+          "name": "Ilha 2 · direita · posição 3",
+          "x": 764.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "DAHPINNY"
+        },
+        {
+          "id": "I3-E1",
+          "name": "Ilha 3 · esquerda · posição 1",
+          "x": 1028.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "ESTER"
+        },
+        {
+          "id": "I3-E2",
+          "name": "Ilha 3 · esquerda · posição 2",
+          "x": 1028.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "THAI"
+        },
+        {
+          "id": "I3-E3",
+          "name": "Ilha 3 · esquerda · posição 3",
+          "x": 1028.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "THALYTA"
+        },
+        {
+          "id": "I3-D1",
+          "name": "Ilha 3 · direita · posição 1",
+          "x": 1088.0,
+          "y": 214.0,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "WELL"
+        },
+        {
+          "id": "I3-D2",
+          "name": "Ilha 3 · direita · posição 2",
+          "x": 1088.0,
+          "y": 319.6,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "CLARA LAILA"
+        },
+        {
+          "id": "I3-D3",
+          "name": "Ilha 3 · direita · posição 3",
+          "x": 1088.0,
+          "y": 424.4,
+          "w": 31,
+          "h": 99,
+          "sourceLabel": "JESSICA"
+        },
+        {
+          "id": "L01",
+          "name": "Parede lateral direita · posição 1",
+          "x": 1367.2,
+          "y": 86.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "STELA"
+        },
+        {
+          "id": "L02",
+          "name": "Parede lateral direita · posição 2",
+          "x": 1367.2,
+          "y": 192.4,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "ARI"
+        },
+        {
+          "id": "L03",
+          "name": "Parede lateral direita · posição 3",
+          "x": 1367.2,
+          "y": 294.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "INGRID D"
+        },
+        {
+          "id": "L04",
+          "name": "Parede lateral direita · posição 4",
+          "x": 1367.2,
+          "y": 398.0,
+          "w": 32,
+          "h": 99,
+          "sourceLabel": "RAFA"
+        }
+      ]
+    }
+  ],
+  "sourceNotes": [
+    "O PPT usa CLARA /LAYLA na segunda e CLARA LAILA nos demais dias. As duas grafias são mantidas e podem ser vinculadas pelo admin.",
+    "CORRESP fica encoberto por INGRID D no mesmo lugar na segunda e terça. Foi considerada a indicação superior visível, INGRID D."
+  ],
+  "weekly": true
+}
