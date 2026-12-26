@@ -3,6 +3,7 @@ import json,time,secrets,hashlib,base64,re,unicodedata
 from datetime import date,datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
+from urllib.parse import urlsplit
 import module_permissions,users_directory
 from pops_docx import parse,uid,image_mime,MAX_FILE
 ROOT=Path(__file__).parent/'pops'
@@ -37,7 +38,7 @@ def getver(c,identifier):
  if not row:raise Problem('Versão não encontrada.',404)
  out=dict(zip(('id','pop','number','status','nucleus','content','author','created','reviewer','reviewed','comment'),row));out['content']=json.loads(out['content']);return out
 
-def summary(v):return {k:v.get(k) for k in ('code','title','nucleus','objective','systems','keywords','owner','reviewDue','readingRequired','requiredEmails','changeSummary')}
+def summary(v):return {k:v.get(k) for k in ('code','title','nucleus','objective','systems','keywords','owner','reviewDue','readingRequired','requiredEmails','readingAudience','changeSummary')}
 def searchable(v):return norm(' '.join([v['code'],v['title'],v['objective'],' '.join(v['systems']),' '.join(v['keywords'])]+[s['title']+' '+' '.join(b.get('text',b.get('caption','')) for b in s['blocks']) for s in v['sections']]))
 def insertver(c,pop,num,content,author):
  identifier=uid();c.execute('INSERT INTO cj_pops_versions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(identifier,pop,num,'draft',content['nucleus'],dumps(content),dumps(summary(content)),searchable(content),author,time.time(),' ',0,'',hashlib.sha256(dumps(content).encode()).hexdigest()));return identifier
@@ -45,7 +46,7 @@ def insertver(c,pop,num,content,author):
 def putfile(c,pop,raw,name,mime):
  identifier=uid();c.execute('INSERT INTO cj_pops_files VALUES (?,?,?,?,?,?,?)',(identifier,pop,name,mime,base64.b64encode(raw).decode(),hashlib.sha256(raw).hexdigest(),len(raw)));return identifier
 
-def blank(nucleus,user):return {'code':'','title':'Novo procedimento','nucleus':nucleus,'objective':'','systems':[],'keywords':[],'owner':user['email'],'reviewDue':'','changeSummary':'Primeira versão','readingRequired':False,'requiredEmails':[],'quizRequired':False,'quiz':[],'issues':[],'sourceFile':'','attachments':[],'sections':[{'id':uid(),'title':'Primeira etapa','blocks':[{'id':uid(),'type':'text','text':''}]}]}
+def blank(nucleus,user):return {'code':'','title':'Novo procedimento','nucleus':nucleus,'objective':'','systems':[],'keywords':[],'owner':user['email'],'reviewDue':'','changeSummary':'Primeira versão','readingRequired':False,'requiredEmails':[],'readingAudience':'selected','quickLinks':[],'quizRequired':False,'quiz':[],'issues':[],'sourceFile':'','attachments':[],'sections':[{'id':uid(),'title':'Primeira etapa','blocks':[{'id':uid(),'type':'text','text':''}]}]}
 
 def imported(c,pop,raw,name,nucleus,user,seed=False):
  parsed=parse(raw,name,seed);v=blank(nucleus,user);v['sourceFile']=putfile(c,pop,raw,name,'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
@@ -71,6 +72,8 @@ def setup(connect):
    'CREATE TABLE IF NOT EXISTS cj_pops_progress (version_id TEXT NOT NULL,email TEXT NOT NULL,data TEXT NOT NULL,revision INTEGER NOT NULL,updated DOUBLE PRECISION NOT NULL,PRIMARY KEY(version_id,email))',
    'CREATE TABLE IF NOT EXISTS cj_pops_csrf (token_hash TEXT PRIMARY KEY,email TEXT NOT NULL,expires DOUBLE PRECISION NOT NULL)',
    'CREATE TABLE IF NOT EXISTS cj_pops_deletions (pop_id TEXT PRIMARY KEY,title TEXT NOT NULL,actor TEXT NOT NULL,note TEXT NOT NULL,created DOUBLE PRECISION NOT NULL,version_count INTEGER NOT NULL)',
+   'CREATE TABLE IF NOT EXISTS cj_pops_visits (event_id TEXT NOT NULL,email TEXT NOT NULL,pop_id TEXT NOT NULL,version_id TEXT NOT NULL,name TEXT NOT NULL,created DOUBLE PRECISION NOT NULL,day TEXT NOT NULL,preview INTEGER NOT NULL,PRIMARY KEY(email,event_id))',
+   'CREATE INDEX IF NOT EXISTS cj_pops_visit_pop ON cj_pops_visits(pop_id,email,created)',
    'CREATE INDEX IF NOT EXISTS cj_pops_version_pop ON cj_pops_versions(pop_id)',
    'CREATE INDEX IF NOT EXISTS cj_pops_audit_pop ON cj_pops_audit(pop_id,created)',
    'CREATE INDEX IF NOT EXISTS cj_pops_file_pop ON cj_pops_files(pop_id)']:
@@ -99,6 +102,20 @@ def validate(v,c,pop,complete=False):
   out[field]=list(dict.fromkeys(text(t,size) for t in values if t))
  if any(e not in active for e in out['requiredEmails']):raise Problem('O público de leitura deve conter somente usuários ativos.')
  out['readingRequired']=v.get('readingRequired') is True;out['quizRequired']=v.get('quizRequired') is True
+ audience=v.get('readingAudience','selected' if out['requiredEmails'] else 'all')
+ if audience not in ('all','selected'):raise Problem('Escolha quem deve confirmar a leitura.')
+ out['readingAudience']=audience
+ if audience=='all':out['requiredEmails']=[]
+ links=v.get('quickLinks',[])
+ if not isinstance(links,list) or len(links)>8:raise Problem('Use até oito atalhos por POP.')
+ out['quickLinks']=[]
+ for link in links:
+  if not isinstance(link,dict):raise Problem('Atalho inválido.')
+  label=text(link.get('label',''),80);url=text(link.get('url',''),2000)
+  parsed=urlsplit(url)
+  if not label or parsed.scheme not in ('http','https') or not parsed.hostname or parsed.username or parsed.password or any(c in url for c in ('\r','\n','\t')):raise Problem('Cada atalho precisa de nome e endereço HTTP ou HTTPS válido, sem credenciais.')
+  out['quickLinks'].append({'label':label,'url':url})
+
  issues=v.get('issues',[])
  if not isinstance(issues,list) or len(issues)>30:raise Problem('Limite de 30 pendências de conferência.')
  out['issues']=[{'text':text(i.get('text',''),2000),'note':text(i.get('note',''),2000),'resolved':i.get('resolved') is True} for i in issues if isinstance(i,dict) and i.get('text')]
@@ -136,6 +153,7 @@ def validate(v,c,pop,complete=False):
   out['quiz'].append({'question':text(q.get('question',''),1000),'options':[text(o,600) for o in q['options']],'correct':q['correct'],'explanation':text(q.get('explanation',''),1500)})
  if len(dumps(out))>450000 or sum(len(s['blocks']) for s in out['sections'])>1200:raise Problem('Conteúdo muito extenso. Divida este procedimento.')
  if complete:
+  if out['readingRequired'] and out['readingAudience']=='selected' and not out['requiredEmails']:raise Problem('Selecione ao menos um integrante para a leitura obrigatória ou escolha todos os integrantes.')
   if not all(out[k] for k in ('title','code','objective','owner','reviewDue','changeSummary')):raise Problem('Preencha título, código, objetivo, responsável, próxima revisão e resumo das mudanças.')
   if any(not s['title'] or not s['blocks'] or not any(b.get('text') or b.get('asset') for b in s['blocks']) for s in out['sections']):raise Problem('Todas as etapas precisam de título e conteúdo.')
   if any(not i['resolved'] or len(i['note'])<10 for i in out['issues']):raise Problem('Resolva as pendências de conferência e registre a conclusão em cada uma (mínimo de 10 caracteres).')
@@ -154,6 +172,11 @@ def csrf(connect,user,cookie):
    if row and row[0]==user['email'].lower() and row[1]>time.time():return cookie,False
   token=secrets.token_hex(32);c.execute('DELETE FROM cj_pops_csrf WHERE expires<?',(time.time(),));c.execute('INSERT INTO cj_pops_csrf VALUES (?,?,?)',(digest(token),user['email'].lower(),time.time()+8*3600));return token,True
 
+def reading_required(content,email):
+ if not content.get('readingRequired'):return False
+ targets=content.get('requiredEmails',[]);audience=content.get('readingAudience') or ('selected' if targets else 'all')
+ return audience=='all' or email.lower() in targets
+
 def catalog(connect,user,admin,q='',nucleus='',mode='published'):
  with connect() as c:
   ns=nuclei(c);directory_cached=directory(c);revision=c.execute('SELECT revision FROM cj_pops_meta WHERE id=1').fetchone()[0];email=user['email'].lower();manage=admin or any(any(rights(n,user,admin).values()) for n in ns.values());items=[]
@@ -168,7 +191,7 @@ def catalog(connect,user,admin,q='',nucleus='',mode='published'):
    access=rights(ns[nid],user,admin)
    if mode=='manage' and not any(access.values()):continue
    if mode!='manage' and archived:continue
-   meta=json.loads(raw);required=bool(meta['readingRequired'] and (not meta['requiredEmails'] or email in meta['requiredEmails']));meta.pop('requiredEmails',None)
+   meta=json.loads(raw);required=reading_required(meta,email);meta.pop('requiredEmails',None)
    items.append({**meta,'id':pid,'version':vid,'number':number,'status':status,'revision':rev,'archived':bool(archived),'nucleusName':ns[nid]['name'],'published':published,'working':working,'required':required,'read':vid in mine,'reviewed':reviewed,'overdue':bool(meta['reviewDue'] and meta['reviewDue']<nowdate()),'access':access})
  return {'people':[{'email':u['email'],'name':short(u['name'])} for u in directory_cached] if manage else [],'revision':revision,'today':nowdate(),'user':{'name':short(user.get('name',email)),'email':email},'admin':admin,'isOwner':email==module_permissions.OWNER,'canManage':manage,'nuclei':[{'id':n['id'],'name':n['name'],**rights(n,user,admin)} for n in ns.values()],'items':items}
 
@@ -184,7 +207,7 @@ def detail(connect,user,admin,pop,version=''):
    versions.append({'id':vid,'number':num,'status':status,'author':names.get(author,short(author)),'created':created,'reviewer':names.get(reviewer,short(reviewer)),'reviewed':reviewed,'comment':comment,'changes':json.loads(raw)['changeSummary']})
   history=[{'actor':names.get(actor,short(actor)),'event':event,'detail':json.loads(raw),'created':stamp} for actor,event,raw,stamp in c.execute('SELECT actor,event,detail,created FROM cj_pops_audit WHERE pop_id=? ORDER BY created DESC LIMIT 60',(pop,)).fetchall()] if privileged else []
   refs=file_refs(v['content']);attachments=[{'id':fid,'name':name,'mime':mime,'size':size} for fid,name,mime,size in c.execute('SELECT id,name,mime,size FROM cj_pops_files WHERE pop_id=?',(pop,)).fetchall() if fid in refs]
-  return {**doc,'version':{k:value for k,value in v.items() if k!='content'},'content':content,'nucleusName':ns[v['nucleus']]['name'],'ownerName':names.get(content['owner'],content['owner']),'access':access,'admin':admin,'progress':json.loads(progress[0]) if progress else [],'progressRevision':progress[1] if progress else 0,'readAt':read[0] if read else None,'versions':versions,'audit':history,'files':attachments}
+  return {**doc,'version':{k:value for k,value in v.items() if k!='content'},'content':content,'nucleusName':ns[v['nucleus']]['name'],'ownerName':names.get(content['owner'],content['owner']),'access':access,'admin':admin,'progress':json.loads(progress[0]) if progress else [],'progressRevision':progress[1] if progress else 0,'readAt':read[0] if read else None,'versions':versions,'audit':history,'files':attachments,'requiredForMe':reading_required(v['content'],user['email'])}
 
 def mutate(connect,user,admin,p):
  action=p.get('action');pop=text(p.get('id',''),80)
@@ -223,6 +246,7 @@ def mutate(connect,user,admin,p):
    # Delete only records belonging to this POP, in the same locked transaction.
    c.execute('DELETE FROM cj_pops_reads WHERE version_id IN (SELECT id FROM cj_pops_versions WHERE pop_id=?)',(pop,))
    c.execute('DELETE FROM cj_pops_progress WHERE version_id IN (SELECT id FROM cj_pops_versions WHERE pop_id=?)',(pop,))
+   c.execute('DELETE FROM cj_pops_visits WHERE pop_id=?',(pop,))
    c.execute('DELETE FROM cj_pops_files WHERE pop_id=?',(pop,))
    c.execute('DELETE FROM cj_pops_versions WHERE pop_id=?',(pop,))
    c.execute('DELETE FROM cj_pops_documents WHERE id=?',(pop,))
@@ -251,6 +275,7 @@ def create(connect,user,admin,p,raw=None,name=''):
   content=imported(c,pop,raw,name,nid,user) if raw is not None else blank(nid,user)
   if existing:
    for k in ('code','title','objective','owner','systems','keywords','readingRequired','requiredEmails'):content[k]=old['content'][k]
+   content['readingAudience']=old['content'].get('readingAudience','selected' if old['content'].get('requiredEmails') else 'all')
    content['changeSummary']='Revisão importada do Word; confira as alterações.'
   vid=insertver(c,pop,number,content,user['email'])
   if existing:c.execute('UPDATE cj_pops_documents SET working_id=?,revision=revision+1 WHERE id=?',(vid,pop))
@@ -309,3 +334,25 @@ def report(connect,user,admin,pop,version=''):
    rows.append({'email':u['email'],'name':short(u['name']),'readAt':receipts.get(u['email']),'checked':progress.get(u['email'],0),'total':len(v['content']['sections'])})
   active={u['email'] for u in names};historical=[{'email':e,'readAt':stamp} for e,stamp in receipts.items() if e not in active]
  return {'title':v['content']['title'],'number':v['number'],'version':v['id'],'required':required,'rows':rows,'historical':historical}
+
+
+def visit(connect,user,admin,p):
+ event=text(p.get('event',''),80)
+ require(bool(re.fullmatch(r'[A-Za-z0-9_-]{16,80}',event)),'Identificador de abertura inválido.',400)
+ with connect() as c:
+  lock(c);doc=getdoc(c,p.get('id'));v=getver(c,p.get('version'))
+  require(v['pop']==doc['id'] and can_see(doc,v,user,admin,nuclei(c)))
+  email=user['email'].lower();existing=c.execute('SELECT pop_id,version_id FROM cj_pops_visits WHERE email=? AND event_id=?',(email,event)).fetchone()
+  if existing:
+   require(existing==(doc['id'],v['id']),'A abertura já foi registrada para outra consulta.',409)
+   return {'ok':True,'recorded':False}
+  c.execute('INSERT INTO cj_pops_visits VALUES (?,?,?,?,?,?,?,?)',(event,email,doc['id'],v['id'],short(user.get('name',email)),time.time(),nowdate(),0 if v['status'] in ('published','superseded') and not doc['archived'] else 1))
+ return {'ok':True,'recorded':True}
+
+def access_report(connect,user,admin,pop):
+ require(admin,'Somente um admin com permissão de POPs e sessão administrativa pode consultar os acessos.')
+ with connect() as c:
+  doc=getdoc(c,pop);v=getver(c,doc['published'] or doc['working']);names={u['email']:short(u['name']) for u in directory(c)}
+  rows=[{'email':email,'name':names.get(email,name),'count':count,'firstAt':first,'lastAt':last,'previews':previews} for email,name,count,first,last,previews in c.execute('SELECT email,MAX(name),COUNT(*),MIN(created),MAX(created),SUM(preview) FROM cj_pops_visits WHERE pop_id=? GROUP BY email ORDER BY COUNT(*) DESC,MAX(created) DESC',(pop,)).fetchall()]
+  days=[{'day':day,'count':count} for day,count in c.execute('SELECT day,COUNT(*) FROM cj_pops_visits WHERE pop_id=? GROUP BY day ORDER BY day DESC LIMIT 30',(pop,)).fetchall()]
+ return {'title':v['content']['title'],'total':sum(r['count'] for r in rows),'people':len(rows),'lastAt':max((r['lastAt'] for r in rows),default=None),'rows':rows,'days':days,'since':'Contagem iniciada após a instalação do registro de acessos.'}

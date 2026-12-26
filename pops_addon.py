@@ -1,10 +1,18 @@
 """Rotas adicionais de POPs; reutiliza identidade, banco e administração da Central."""
-import json,base64,hmac,hashlib,time,logging,re
+import json,base64,hmac,hashlib,time,logging,re,gzip
 from urllib.parse import parse_qs
 from http.cookies import SimpleCookie
 import pops_store as store
 
 PAGE='/pops'
+def accepts_gzip(header):
+ for item in header.lower().split(','):
+  parts=[p.strip() for p in item.split(';')]
+  if parts[0]!='gzip':continue
+  try:q=next((float(p.split('=',1)[1]) for p in parts[1:] if p.startswith('q=')),1)
+  except (ValueError,IndexError):q=0
+  if q>0:return True
+ return False
 def cookie(env):
  jar=SimpleCookie()
  try:jar.load(env.get('HTTP_COOKIE',''));return jar['cj_pops_csrf'].value if 'cj_pops_csrf' in jar else ''
@@ -45,19 +53,23 @@ def handle(env,start,server):
   user=server.sso_auth.current(env,server.connect)
   if not user:return reply(start,302,extra=[('Location','/')]) if path in ('/pops','/pops/') else reply(start,401,{'error':'Entre na Central para consultar os procedimentos.'})
   # Full module administration also requires the existing password session.
-  admin=store.role(user,server.connect) and bool(server.session(env))
+  permission=store.role(user,server.connect);admin=permission and bool(server.session(env))
   if path in ('/pops','/pops/'):
    if method!='GET':return reply(start,405)
    html=(store.ROOT/'index.html').read_text(encoding='utf-8').replace('/*__STYLE__*/',(store.ROOT/'style.css').read_text(encoding='utf-8')).replace('/*__SCRIPT__*/',(store.ROOT/'app.js').read_text(encoding='utf-8'))
-   return reply(start,200,raw=html.encode(),mime='text/html; charset=utf-8')
+   raw=html.encode();compressed=accepts_gzip(env.get('HTTP_ACCEPT_ENCODING',''))
+   return reply(start,200,raw=gzip.compress(raw,compresslevel=3) if compressed else raw,mime='text/html; charset=utf-8',extra=[('Vary','Accept-Encoding')]+([('Content-Encoding','gzip')] if compressed else []))
   if path=='/api/pops/catalog':
    if method!='GET':return reply(start,405)
-   result=store.catalog(server.connect,user,admin,q.get('q',[''])[0][:200],q.get('nucleus',[''])[0][:80],q.get('mode',['published'])[0]);token,new=store.csrf(server.connect,user,cookie(env));result['csrf']=token;result['hasAdminPermission']=store.role(user,server.connect)
+   result=store.catalog(server.connect,user,admin,q.get('q',[''])[0][:200],q.get('nucleus',[''])[0][:80],q.get('mode',['published'])[0]);token,new=store.csrf(server.connect,user,cookie(env));result['csrf']=token;result['hasAdminPermission']=permission
    extra=[('Set-Cookie','cj_pops_csrf='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800'+('; Secure' if server.PUBLIC_URL.startswith('https://') else ''))] if new else []
    return reply(start,200,result,extra=extra)
   if path=='/api/pops/document':
    if method!='GET':return reply(start,405)
    return reply(start,200,store.detail(server.connect,user,admin,q.get('id',[''])[0],q.get('version',[''])[0]))
+  if path=='/api/pops/accesses':
+   if method!='GET':return reply(start,405)
+   return reply(start,200,store.access_report(server.connect,user,admin,q.get('id',[''])[0]))
   if path=='/api/pops/report':
    if method!='GET':return reply(start,405)
    return reply(start,200,store.report(server.connect,user,admin,q.get('id',[''])[0],q.get('version',[''])[0]))
@@ -77,11 +89,12 @@ def handle(env,start,server):
   if path=='/api/pops/admin':
    if method!='GET':return reply(start,405)
    return reply(start,200,store.management(server.connect,user,admin))
-  routes={'/api/pops/create','/api/pops/import','/api/pops/action','/api/pops/upload','/api/pops/progress','/api/pops/read','/api/pops/nucleus'}
+  routes={'/api/pops/create','/api/pops/import','/api/pops/action','/api/pops/upload','/api/pops/progress','/api/pops/read','/api/pops/nucleus','/api/pops/visit'}
   if path in routes:
    if method!='POST':return reply(start,405)
    guard_write(env,server,user);p=payload(env)
-   if path=='/api/pops/create':out=store.create(server.connect,user,admin,p)
+   if path=='/api/pops/visit':out=store.visit(server.connect,user,admin,p)
+   elif path=='/api/pops/create':out=store.create(server.connect,user,admin,p)
    elif path=='/api/pops/import':
     raw,name=raw_upload(p);out=store.create(server.connect,user,admin,p,raw,name)
    elif path=='/api/pops/upload':
