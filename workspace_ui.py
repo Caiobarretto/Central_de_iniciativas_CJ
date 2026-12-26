@@ -25,10 +25,34 @@ def shell(page,user,people):
  e=lambda s:html.escape(str(s),quote=True)
  links=''.join('<a class="ws-nav-link'+(' is-current' if k==('nac' if module=='gol' else module) else '')+'" href="'+e(url)+'" data-ws-link="'+k+'"'+(' aria-current="page"' if k==('nac' if module=='gol' else module) else '')+'><span class="ws-icon" data-ws-icon="'+icon+'" aria-hidden="true"></span><span>'+e(label)+'</span></a>' for k,label,url,icon,desc in nav)
  return '''<a id="wsSkip" href="#workspace-main">Pular para o conteúdo</a><div id="wsShade" hidden></div><aside id="wsRail" aria-label="Navegação da Central"><a class="ws-brand" href="/central"><span class="ws-brand-mark">CJ<span></span></span><span><b>Central de Iniciativas</b><small>CONTROLADORIA JURÍDICA · QCA</small></span></a><div class="ws-rail-label">SEU ESPAÇO DE TRABALHO</div><nav id="wsNavigation" aria-label="Módulos">'''+links+'''</nav><div class="ws-rail-note"><span class="ws-rail-dot"></span><div><b>Informação que conecta.</b><span>Uma rotina mais simples, juntos.</span></div></div></aside><div id="wsTopbar"><button id="wsMenu" type="button" aria-label="Abrir navegação" aria-controls="wsRail" aria-expanded="false"><span data-ws-icon="menu" aria-hidden="true"></span></button><div class="ws-location"><small>CENTRAL CJ <span>/</span> <span id="wsBreadcrumb">'''+e(title)+'''</span></small><b id="wsPageTitle">'''+e(title)+'''</b></div><button type="button" id="wsQuickOpen"><span data-ws-icon="search" aria-hidden="true"></span><span>Ir para um módulo</span><kbd>Ctrl K</kbd></button><a id="wsUser" href="/central#perfil" title="Meu perfil"><span class="ws-avatar">'''+e(initials)+'''</span><span><b>'''+e(name)+'''</b><small>'''+e(email)+'''</small></span></a><button id="wsLogout" type="button" aria-label="Sair da Central" title="Sair da Central"><span data-ws-icon="logout" aria-hidden="true"></span><span>Sair</span></button></div><div id="wsNavigationProgress" role="status" aria-live="polite" hidden><i></i><span>Abrindo módulo…</span></div><div id="wsConnection" role="status" hidden>Você está sem conexão. As alterações precisam do servidor para ser salvas.</div><dialog id="wsQuickDialog" aria-labelledby="wsQuickTitle"><div class="ws-quick-head"><div><small>NAVEGAÇÃO RÁPIDA</small><h2 id="wsQuickTitle">Aonde vamos?</h2></div><button id="wsQuickClose" type="button" aria-label="Fechar busca">×</button></div><label class="ws-quick-search"><span data-ws-icon="search" aria-hidden="true"></span><input id="wsQuickSearch" type="search" autocomplete="off" placeholder="Busque um módulo: RAI, férias, POPs…" aria-label="Buscar módulo"></label><div id="wsQuickResults"></div><p class="ws-quick-tip">Use ↑ ↓ para navegar, Enter para abrir e Esc para fechar.</p></dialog><script type="application/json" id="wsConfig">'''+safe_json(config)+'</script>'
+def presentation_notice(raw):
+ text=raw.decode('utf-8')
+ message='<section id="wsInstallNotice" role="status" style="margin:16px;padding:16px;border:1px solid #dccbe9;border-radius:12px;background:#faf6ff;color:#503268;font:14px Segoe UI,Arial,sans-serif"><b>A atualização visual ainda está incompleta.</b> Os módulos continuam disponíveis com o visual anterior. <a href="/central">Voltar à Central</a></section>'
+ return re.sub(r'<body\b[^>]*>',lambda m:m[0]+message,text,count=1,flags=re.I).encode()
+def vacation_page():
+ file=ROOT/'cj/ferias.html'
+ try:return read(file)
+ except OSError:
+  logging.warning('Página independente de férias ausente; reutilizando a fonte do calendário existente.')
+  original=read(ROOT/'index.html').decode('utf-8')
+  match=re.search(r'<script[^>]*id="vacationsSource"[^>]*>(.*?)</script>',original,re.S)
+  if not match:raise FileNotFoundError('Fonte do calendário indisponível.')
+  import central_experience
+  return central_experience.vacation_loading(json.loads(match[1])).encode()
 def decorate(raw,page,user,people):
  text=raw.decode('utf-8')
  if 'id="wsRail"' in text:return raw
- text=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<script data-cj-network>'+read(ROOT/'cj/ui/network.js').decode()+'</script>',text,count=1,flags=re.I)
+ # Presentation assets are optional to core module availability. Read before changing markup.
+ css=ROOT/'cj/ui/workspace.css';js=ROOT/'cj/ui/workspace.js'
+ try:css_version=version(css);js_version=version(js)
+ except OSError:
+  logging.warning('Instalação visual incompleta: envie cj/ui/workspace.css e cj/ui/workspace.js nas pastas corretas.')
+  return presentation_notice(raw)
+ try:network=read(ROOT/'cj/ui/network.js').decode()
+ except OSError:
+  logging.warning('cj/ui/network.js ausente; mantendo a navegação sem a otimização opcional de consultas.')
+  network=''
+ if network:text=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<script data-cj-network>'+network+'</script>',text,count=1,flags=re.I)
  module=page[0];text=re.sub(r'<html\b',lambda m:m[0]+' data-cj-shell="true" data-cj-module="'+module+'"',text,count=1,flags=re.I)
  def main(m):
   tag=m[0]
@@ -36,8 +60,7 @@ def decorate(raw,page,user,people):
   return tag
  text=re.sub(r'<main\b[^>]*>',main,text,count=1,flags=re.I)
  text=re.sub(r'<body\b[^>]*>',lambda m:m[0]+shell(page,user,people),text,count=1,flags=re.I)
- css=ROOT/'cj/ui/workspace.css';js=ROOT/'cj/ui/workspace.js'
- text=text.replace('</head>','<meta name="theme-color" content="#202847"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/ui/workspace.css?v='+version(css)+'"><script defer src="/ui/workspace.js?v='+version(js)+'"></script></head>',1)
+ text=text.replace('</head>','<meta name="theme-color" content="#202847"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/ui/workspace.css?v='+css_version+'"><script defer src="/ui/workspace.js?v='+js_version+'"></script></head>',1)
  if module!='central':text=re.sub(r'<footer\b',lambda m:m[0]+' data-ws-original-footer hidden',text,flags=re.I)
  if module!='central':text=text.replace('</body>','<footer id="wsFooter"><img src="/ui/qca-logo.png" alt="Queiroz Cavalcanti Advocacia"><span>© <span data-ws-year></span> Queiroz Cavalcanti Advocacia</span></footer></body>',1)
  return text.encode()
@@ -52,7 +75,10 @@ def application(env,start,base,server):
   return response(start,'503 Service Unavailable',{'error':'A instalação GLPI está incompleta: faltam os arquivos originais da fila e do executor. Solicite a instalação ao administrador antes de executar.','code':'GLPI_NOT_INSTALLED'})
  if path in ASSETS:
   if method not in ('GET','HEAD'):return response(start,'405 Method Not Allowed',{'error':'Método não permitido.'},extra=[('Allow','GET, HEAD')])
-  file,mime=ASSETS[path];raw=read(file);tag='"'+hashlib.sha256(raw).hexdigest()+'"';headers=[('Content-Type',mime),('Cache-Control','public, max-age=3600'),('ETag',tag),('X-Content-Type-Options','nosniff')]
+  file,mime=ASSETS[path]
+  try:raw=read(file)
+  except OSError:return response(start,'404 Not Found',{'error':'Arquivo visual não encontrado. Confira a pasta cj/ui no repositório.'})
+  tag='"'+hashlib.sha256(raw).hexdigest()+'"';headers=[('Content-Type',mime),('Cache-Control','public, max-age=3600'),('ETag',tag),('X-Content-Type-Options','nosniff')]
   if env.get('HTTP_IF_NONE_MATCH')==tag:start('304 Not Modified',headers);return []
   start('200 OK',headers+[('Content-Length',str(len(raw)))]);return [] if method=='HEAD' else [raw]
  if canonical not in PAGES:return base(env,start)
@@ -62,7 +88,9 @@ def application(env,start,base,server):
   identity=server.sso_auth.current(env,server.connect)
   if not identity:return response(start,'302 Found',b'',extra=[('Location','/')])
   if method!='GET':return response(start,'405 Method Not Allowed',{'error':'Método não permitido.'})
-  body=read(ROOT/'cj/ferias.html');captured={'status':'200 OK','headers':[('Content-Type','text/html; charset=utf-8'),('Cache-Control','no-store')]}
+  try:body=vacation_page()
+  except (OSError,ValueError,TypeError):return response(start,'503 Service Unavailable',b'<html lang="pt-BR"><meta charset="utf-8"><title>Calendario indisponivel</title><body><h1>Calendario temporariamente indisponivel</h1><p>Envie cj/ferias.html para concluir a atualizacao.</p><a href="/central">Voltar a Central</a></body></html>',mime='text/html; charset=utf-8')
+  captured={'status':'200 OK','headers':[('Content-Type','text/html; charset=utf-8'),('Cache-Control','no-store')]}
  else:
   result=base(env,capture)
   try:body=b''.join(result)
