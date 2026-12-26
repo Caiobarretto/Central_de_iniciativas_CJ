@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-26",
+  "timezone": "America/Sao_Paulo",
+  "source_archive": "Central_de_iniciativas_CJ-main.zip",
+  "source_sha256": "47d1d43adc1fc3375639cae8739d94425c44e0aaabc4b04d2bb5f3c190e71a19",
+  "production_deployed": false,
+  "entrypoint": "pops_entry:application",
+  "changes": [
+    {
+      "path": ".gitignore",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "2a73cc5fb4253fce3cb7672aab5fba9d884e4c0f8fff6524d3c917424adc4033"
+    },
+    {
+      "path": "ATUALIZAR_CENTRAL_REVISADA.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "bff16141af8960fbf0c9094ccee910f7259d0f083bb87235e7613f9bca65dd53"
+    },
+    {
+      "path": "README.md",
+      "change": "updated",
+      "before_sha256": "d117d770d795c2af01087923405a1fec33eabee190e90f48cff28ff9b1a97660",
+      "after_sha256": "52a756f62297e748e4e628c4b02a4d340b0c6cfe86c99c4e85543c90cfe4d3b9"
+    },
+    {
+      "path": "RELATORIO_REVISAO_CENTRAL.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "00fcb6eca561a68ff45f04521626f88a756d09a8e5c161a4be17b9f985e7b918"
+    },
+    {
+      "path": "central_experience.py",
+      "change": "updated",
+      "before_sha256": "f52a5c954e7cf7e03f6cb55ec0ce87a07b07b8d108955deb2ba1a8cd83a2d162",
+      "after_sha256": "93d53338e5e98bf12ecacdf66f46850495d600b152a6b794208d6199c100fae0"
+    },
+    {
+      "path": "cj/ferias.html",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "cb6aeae21c0526c658f16d616dfe198e575fd1812d1b9eff3662817bac45cedb"
+    },
+    {
+      "path": "cj/governance.js",
+      "change": "updated",
+      "before_sha256": "14e355a75b8b20e3b966f3c1cdfcad7bad7e83f89864dee14aeacfb02c9581b4",
+      "after_sha256": "a1431554731997e37a75ec6198f2bd333f6ef7b11c429572381c994b0870434a"
+    },
+    {
+      "path": "cj/login_motion.js",
+      "change": "updated",
+      "before_sha256": "68684963649d7bf6e3e8b90d2dce09c65a4510aed88872e5ce1be926afe78e37",
+      "after_sha256": "9d2aaa51d9ab5c1aef005d50606310e9c6b31b37ade95c7d6dec7e67a38d183a"
+    },
+    {
+      "path": "cj/rai.js",
+      "change": "updated",
+      "before_sha256": "2a5bccf121ba4a7079f4973b831283c294ac5c4923f58f9e94c7e78a48b27a5a",
+      "after_sha256": "1eea310ed5dd4df89a9ac33a1ebdeb7a389167273650a38c6bbb0cd899d813da"
+    },
+    {
+      "path": "cj/ui/network.js",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "7526573bdc0e8208da23d2f9b93417aac245f3460d74c55e09f1e4617ff258b7"
+    },
+    {
+      "path": "cj/ui/workspace.css",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "009de92af62ebaefddac8072bbcaaacb99c07f03a7136dbbd67572e50cf2a286"
+    },
+    {
+      "path": "cj/ui/workspace.js",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "b2974df9a231cf723823f6948b6838987f5d4cc11f777d98ffb21a143aea49a1"
+    },
+    {
+      "path": "credenciais.html",
+      "change": "updated",
+      "before_sha256": "485b55385d0593324ecccaffb4ac25a532e6e5ea284493b2603e36c875b5b305",
+      "after_sha256": "80bb9214d503bb4850231a1abdfb073d57314d4059e913a4480e7ccf907be390"
+    },
+    {
+      "path": "index.html",
+      "change": "updated",
+      "before_sha256": "53f4c374ada2d877dabd9e2dd3013fc876507fad635c7757be9be92d1fb8c2f4",
+      "after_sha256": "07c680806397acfd721744dea6c28d7f60f90f6d8bc4ec9b95592bd33a87894f"
+    },
+    {
+      "path": "login.html",
+      "change": "updated",
+      "before_sha256": "b030e8b4313cb8dff6d802c0b88a1651009cdbcea9528bec16a6b42b20aef2ec",
+      "after_sha256": "cb5b9ca97239b13bd41cc9a0e9d309ad554cc2d3cf358696170c2bcd8514741f"
+    },
+    {
+      "path": "nac/gol.html",
+      "change": "updated",
+      "before_sha256": "61d68fb6f5bbe195f87cca95d40aff934a7aa4f4f336be1aa612aee6a0e27f40",
+      "after_sha256": "1cc15e835a203e3279bdaebe4386402607f10e03edf37d81b057a03601825920"
+    },
+    {
+      "path": "nac/painel.html",
+      "change": "updated",
+      "before_sha256": "3cd97040a8ff66423b8445b692441e0b7349ea5804e883ffa9ba03bfef2bad79",
+      "after_sha256": "ac224c1793756f9175b4ac3e845c1708160ee8f378223d3e0f77d475941a1b38"
+    },
+    {
+      "path": "pops_entry.py",
+      "change": "updated",
+      "before_sha256": "169997c6705a48e66144b3c93f1fe4d78443a7d76c93ba196d752270446e6212",
+      "after_sha256": "5ac935aa328f563b899fd7a676b040242c34ca14bf22e621da390e6155c88b53"
+    },
+    {
+      "path": "render.yaml",
+      "change": "updated",
+      "before_sha256": "d5c22fd0654091b0906101f57eab29215b2e4b7516ad279a05c4a8f811fd8550",
+      "after_sha256": "789cf405678077d8cd5bd7a32a96af477d8381d42245856637139e398734daad"
+    },
+    {
+      "path": "robo/config.example.json",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "01d9823fafdc78b976d43e81ef77e052bf4aecfd90c491fd0f3f6ff2ef9d2ac1"
+    },
+    {
+      "path": "tests/README.md",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "ee0d5851cf1458b015d05c351444af18f48aae51de4f1f9f40570b26dfcfb24d"
+    },
+    {
+      "path": "tests/test_revisao.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "d7ea49b4feb10aa0e8a271f679255583ac976ed8da88df681e499bee6dfd065b"
+    },
+    {
+      "path": "workspace_ui.py",
+      "change": "added",
+      "before_sha256": null,
+      "after_sha256": "3f8adaa0adfcb933cf67eb808f4761a1a98650de6d36f271edf134ef43abd64c"
+    }
+  ],
+  "protected_files_preserved": [
+    {
+      "path": "admin_access.py",
+      "sha256": "dc0009b2c555e6f002cd768e4cab0e874ede4fd4e9a6224f0aae2bb0e7849a7e"
+    },
+    {
+      "path": "module_permissions.py",
+      "sha256": "c9a19a221cdb86095432d288db0e88fe3307cc48efba45baf28ce0dc27fcdf3b"
+    },
+    {
+      "path": "access_auth.py",
+      "sha256": "4bb76f9e7c43bb358e5ebbc7ea1e848336aaa266de869ab755946e6b5b621670"
+    },
+    {
+      "path": "profile_auth.py",
+      "sha256": "e8a2b74858e754424fcd066f1464bee9e889fcf527e46bf9fb13c4d5a0363735"
+    },
+    {
+      "path": "email_auth.py",
+      "sha256": "3b396b61d560e6de5e004015ecc16118d49c2f5487b75f718be53a927bef6e18"
+    },
+    {
+      "path": "sso_auth.py",
+      "sha256": "71613bdc89e8127f083ed87c81bac248aed425b3302009e3d173709ede90643c"
+    },
+    {
+      "path": "users_directory.py",
+      "sha256": "484f84c304737f016f85ee3263c2d374df3b802aa8e2cd43f85294723deb20b3"
+    },
+    {
+      "path": "team_access.py",
+      "sha256": "d5f7c3436e537545ac1d4db068945ffa35b894f11dcb2438a98033612aa4fd5d"
+    },
+    {
+      "path": "server.py",
+      "sha256": "2414aff4ed2782ef2b82feb0856e996632144e3dd444877e23172adf5a8f84ec"
+    },
+    {
+      "path": "vacation_approvals.py",
+      "sha256": "4a4a33f62bb59b1327c43936f9e43984b1464af332cbc7a34e4d7ce766cf3a84"
+    },
+    {
+      "path": "vacations.py",
+      "sha256": "e3b3c8bfbbd1e500f286a8841f8ebdcd6319275e17f7bbab1224d918ac8a7d60"
+    },
+    {
+      "path": "pops_store.py",
+      "sha256": "e12f25c1eac327f2a2a34cc3efe6c26bdf84f65aa4a53d55320b9bc28b00c9ae"
+    },
+    {
+      "path": "pops_addon.py",
+      "sha256": "9871ff1daf3747908706dd70c0e2d16a50fb9b64f5ea5c9d6a613537e7aba3b7"
+    },
+    {
+      "path": "seating_addon.py",
+      "sha256": "936b86c78930a85c659d7bef246780ef3f3dc2c3f6649fd3e2e486f003ccf5d5"
+    },
+    {
+      "path": "nac_addon.py",
+      "sha256": "8cb50c5a23af83d71b9bfa081ee8204fca272eda42cb483a63c050df41f34713"
+    },
+    {
+      "path": "nac_campaign.py",
+      "sha256": "792d54e5a6835a15c25517ed85b62326ced3c25daadf4112d95b6a5760498b62"
+    },
+    {
+      "path": "nac_people.py",
+      "sha256": "3d08e6819d15ee943f5fa33306eec07e570652696d033dd071d788d9bb4c2a09"
+    },
+    {
+      "path": "nac_report.py",
+      "sha256": "404240d0330d41a9bf34d17e530a5f6953c16b35e66ec4486954d16ce8a6594c"
+    },
+    {
+      "path": "rai_results.py",
+      "sha256": "cb194b838421ab8816b3481e8a5a8e2b8dab07956693da209b4b6e5d981ad0ec"
+    },
+    {
+      "path": "cj_results.py",
+      "sha256": "c0adef4f1a57bca28d18294429b910ad38ba16027b956bd668171de269d17f3c"
+    },
+    {
+      "path": "governance_results.py",
+      "sha256": "0d64d1aad9e3b74e2e89eb8f70b8f8aec099d928c99f3ddc936ee833c15e41ac"
+    },
+    {
+      "path": "people_hub.py",
+      "sha256": "69d0c04923370ee313ad5fb14e7f3c3dc6dd9da0d344d52545019e701f77ecd3"
+    },
+    {
+      "path": "rpa_queue.py",
+      "sha256": "db7da4367db20c71abf7269b6458964fb46f4aa7061b941d16a6440f178f828e"
+    },
+    {
+      "path": "database.py",
+      "sha256": "eb551d6c6366eab841825ec14b2acee731f369df67806e25b2dbbb1af1cdda02"
+    },
+    {
+      "path": "fast_db.py",
+      "sha256": "605b3494fbf102e1991a4ffad2615f15327deec77271efbc7da3e1f17bd6bed4"
+    },
+    {
+      "path": "cj/permissions.js",
+      "sha256": "12697115541934d248b0d309200236b89e713a27dca971fd7209bb079dbd28a4"
+    },
+    {
+      "path": "nac/people_admin.js",
+      "sha256": "fe3cee68033d7b5e09ada103cc89a84fd966e97cc0dbad42d5f47c4f677d42ff"
+    }
+  ],
+  "excluded_from_archives": [
+    {
+      "path": "robo/config.json",
+      "reason": "Configuração local com token; preservar no computador do executor."
+    }
+  ],
+  "tests": {
+    "backend_passed": 16,
+    "browser_tour": "passed",
+    "browser_interactions": "passed",
+    "syntax": "passed",
+    "production_services_tested": false
+  },
+  "note": "O manifesto não inclui seu próprio hash. Não há credenciais, banco de teste ou imagens de QA nos ZIPs."
+}

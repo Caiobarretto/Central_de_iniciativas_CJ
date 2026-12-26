@@ -8,7 +8,7 @@ base=importlib.import_module(base_name)
 import server,fast_db,pops_store,pops_addon
 pops_store.setup(server.connect)
 ROOT=Path(__file__).parent/'pops'
-def application(env,start_response):
+def _dispatch(env,start_response):
  path=env.get('PATH_INFO','')
  if path in ('/pops','/pops/') or path.startswith('/pops/') or path.startswith('/api/pops/'):
   scope,token=fast_db.begin(server,env.get('REQUEST_METHOD','GET'))
@@ -29,3 +29,8 @@ def application(env,start_response):
   if zipped:body=gzip.compress(body,compresslevel=3)
   headers=[(k,v) for k,v in headers if k.lower() not in ('content-length','etag','content-md5')]+[('Content-Length',str(len(body)))]
  start_response(captured['status'],headers);return [body]
+
+# Camada visual comum; a cadeia de autorização e módulos acima permanece ativa.
+import workspace_ui
+def application(env,start_response):
+ return workspace_ui.application(env,start_response,_dispatch,server)

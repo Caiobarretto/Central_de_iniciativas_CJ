@@ -1,38 +1,45 @@
-# Versão atual: seleção de perfil sem código
+# Central de Iniciativas CJ · versão revisada
 
-Leia CONFIGURAR_LOGIN_EMAIL.md para atualizar. O nome desse guia foi mantido para facilitar a atualização; o modo atual não envia e-mails. Configure ACCESS_MODE=profile no Render. O botão Entrar com Microsoft abre a seleção por e-mail cadastrado; não autentica a conta Microsoft. A seleção carrega o perfil, mostra a tela de dez segundos e abre a Central original. Admin continua com senha. Mantenha o repositório privado porque contém o cadastro real.
+Espaço de trabalho da Controladoria Jurídica da Queiroz Cavalcanti Advocacia. Reúne iniciativas, resultados, NAC e campanhas, POPs, férias, lugares da sala, perfil e os módulos de pessoas autorizados pelas regras existentes.
 
-# Central da Controladoria Jurídica — QCA
+## Atualizar a versão hospedada
 
-Abra `GUIA_CONFIGURACAO.html` no navegador para o passo a passo completo.
+Siga **ATUALIZAR_CENTRAL_REVISADA.md**. O pacote de atualização mantém a estrutura de pastas do repositório. A entrada que reúne todos os módulos é:
 
-- Site: Render Free; PostgreSQL persistente: Neon Free.
-- Página inicial de entrada; acesso às iniciativas após selecionar um perfil ou reutilizar a seleção lembrada. Administração continua com usuário/senha no backend.
-- Excel de segmentos: até 3 arquivos por lote, aceitos até 1 GB por arquivo, processados sequencialmente no navegador Chrome/Edge em HTTPS. Python/WebAssembly é carregado automaticamente; não há instalação para o usuário nem envio dos relatórios ao servidor. O resumo contém valores de contagem, sem nova tabela dinâmica. A capacidade depende do armazenamento e da memória disponíveis.
-- Lexio: RPA real no computador anfitrião. A Central recebe arquivos Word e metadados numa fila criptografada; o executor local consulta a fila via HTTPS e executa um documento por vez. Sem portas abertas, túnneis ou agente nos computadores do time. O navegador controlado aparece no computador anfitrião, sem transmissão de tela.
-- A solicitação de envio exige o link privado de uso da equipe, gerado pela configuração; não cria login para o time.
-- Google Chrome e Python são instalados apenas no computador do robô.
-- Arquivos temporários do robô são apagados depois de cada trabalho. O Chrome mantém o perfil de sessão separado no computador anfitrião.
-- Aguardando na fila: até 8 horas; estados/resultados: até 24 horas, limpos nos acessos seguintes. Falhas e interrupções exigem conferência na Lexio antes de reenviar.
+```text
+gunicorn pops_entry:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 --limit-request-line 4094
+```
 
-## Render
+O comando de build continua `pip install -r requirements.txt`. Não troque DATABASE_URL, a senha, os tokens do executor nem as outras variáveis já configuradas. O banco compartilhado continua sendo o existente; os arquivos de exemplo não substituem a base do Neon durante esta atualização.
 
-Build: `pip install -r requirements.txt`
+## Uso diário
 
-Start: `gunicorn server:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+Use o menu lateral para trocar de módulo. Em telas menores, abra o menu pelo botão no alto. A busca “Ir para um módulo”, também disponível por Ctrl+K, encontra as áreas da Central. RAI, IGP e IQN ficam dentro de Resultados CJ; o mutirão GOL fica dentro do NAC. Pessoas/datas e IQN continuam seguindo as restrições atuais de acesso.
 
-Environment: DATABASE_URL, ADMIN_USER, ADMIN_PASSWORD (12+ caracteres), PUBLIC_URL, COOKIE_SECURE=true, REQUIRE_POSTGRES=true, RPA_WORKER_TOKEN, RPA_QUEUE_KEY, RPA_TEAM_TOKEN.
+As férias estão disponíveis em `/ferias`, com os mesmos filtros, vínculos com perfil, solicitações e aprovações. O perfil segue em `/central#perfil`. O botão Sair encerra a sessão pelo mecanismo existente.
 
-Não crie disco pago nem banco temporário do Render. O serviço e o banco devem permanecer nos planos Free; acompanhe as cotas. O executor ligado faz consultas à Central, então use-o nos horários em que o time precisar.
+A administração continua no botão Administrar, no rodapé da Central, visível somente conforme as regras atuais. Ter permissão para administrar não abre a visão administrativa automaticamente: a primeira entrada permanece na visão do time.
 
-## Computador anfitrião
+## Revisão e limites
 
-Na pasta robo, execute nesta ordem: INSTALAR_WINDOWS.bat, CONFIGURAR_WINDOWS.bat, INICIAR_WINDOWS.bat. Configure os três segredos gerados em Environment no Render. Compartilhe somente o link de LINK_EQUIPE.txt com o time. A senha Lexio é pedida a cada início do executor.
+Leia **RELATORIO_REVISAO_CENTRAL.md** para o que mudou, o que foi verificado e as pendências. Os arquivos de autorização, identidade, aprovação e regras do ADM foram preservados. O manifesto **MANIFESTO_REVISAO.json** relaciona arquivos e hashes SHA-256.
 
-Não envie ao GitHub config.json, SEGREDOS_RENDER.txt, LINK_EQUIPE.txt, .venv, data, __pycache__ ou bancos locais.
+O modo `ACCESS_MODE=profile` identifica o perfil pelo email cadastrado; ele não autentica a conta Microsoft. A revisão mantém esse comportamento existente. SSO Microsoft real exige a configuração correspondente; não foi ativado por este pacote.
 
-## Verificações
+O pacote recebido não continha a implementação completa do GLPI. A ausência passa a ter uma resposta explicativa, sem simular execução. Lexio continua dependendo do executor e da conta configurados no computador anfitrião. O Excel continua sendo processado no navegador em lotes de até três arquivos; arquivos grandes dependem dos recursos do computador e do carregamento do motor WebAssembly.
 
-O motor do Excel foi testado em Python/WebAssembly com arquivo sintético de 143 MB e 100 mil registros, e conferido quanto às regras, contagem e preservação de outras partes do Excel. A fila foi testada quanto a autenticação do executor, criptografia, idempotência, execução única e interrupções. A execução real na Lexio depende de configuração e teste com a conta do QCA; não foi realizada neste ambiente.
+## Configuração do robô
 
-GitHub Pages é apenas uma visualização estática. Use a URL do Render para administração e RPA compartilhados.
+A configuração local `robo/config.json` contém token e não faz parte destes ZIPs. Preserve o arquivo que já funciona no computador anfitrião. O exemplo sem segredos é `robo/config.example.json`; a configuração pode ser feita pelos scripts originais. A atualização visual não exige reconfigurar o executor.
+
+`.gitignore` passa a excluir configuração local, segredos, ambientes Python e bancos locais. Isso não remove um arquivo que já tenha sido versionado. Se o token já foi exposto publicamente, substitua-o no Render e no computador do executor de forma coordenada.
+
+## Testes locais
+
+```text
+python -m unittest discover -s tests -v
+```
+
+A suíte usa um diretório temporário, perfis de teste e uma senha gerada para o teste. Não conecta ao Neon, não usa DATABASE_URL do ambiente, não roda o robô e não altera a produção. Instale previamente as dependências de `requirements.txt` em ambiente de desenvolvimento.
+
+Os guias anteriores permanecem como histórico das etapas do projeto. Para esta versão, priorize as instruções de atualização e o relatório acima. GitHub Pages permanece desativado; esta aplicação precisa do backend para as funções compartilhadas.
