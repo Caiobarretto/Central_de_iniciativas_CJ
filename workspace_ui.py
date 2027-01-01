@@ -3,8 +3,8 @@ import gzip,hashlib,hmac,html,importlib.util,json,logging,os,re
 from functools import lru_cache
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-PAGES={'/central':('central','Iniciativas','Ferramentas e atalhos para sua rotina'),'/nac':('nac','Painel NAC','Acordos, metas e resultados'),'/nac/gol':('gol','Mutirão GOL','Campanha de acordos'),'/resultados-cj':('resultados','Resultados CJ','Indicadores e evolução da equipe'),'/pops':('pops','POPs e conhecimento','Procedimentos para consultar e aplicar'),'/lugares':('lugares','Lugares da sala','Sua posição em cada dia da semana'),'/pessoas':('pessoas','Pessoas e datas','Momentos e informações da equipe'),'/ferias':('ferias','Férias da equipe','Planeje os períodos da sua equipe')}
-ASSETS={'/ui/workspace.css':(ROOT/'cj/ui/workspace.css','text/css; charset=utf-8'),'/ui/workspace.js':(ROOT/'cj/ui/workspace.js','text/javascript; charset=utf-8'),'/ui/qca-logo.png':(ROOT/'Marca QCA .png','image/png')}
+PAGES={'/central':('central','Iniciativas','Ferramentas e atalhos para sua rotina'),'/nac':('nac','Painel NAC','Acordos, metas e resultados'),'/nac/gol':('mutirao','Painel de Mutirão','Todos os clientes, conquistas compartilhadas'),'/nac/mutirao':('mutirao','Painel de Mutirão','Todos os clientes, conquistas compartilhadas'),'/resultados-cj':('resultados','Resultados CJ','Indicadores e evolução da equipe'),'/pops':('pops','POPs e conhecimento','Procedimentos para consultar e aplicar'),'/lugares':('lugares','Lugares da sala','Sua posição em cada dia da semana'),'/pessoas':('pessoas','Pessoas e datas','Momentos e informações da equipe'),'/ferias':('ferias','Férias da equipe','Planeje os períodos da sua equipe')}
+ASSETS={'/ui/activity.js':(ROOT/'cj/ui/activity.js','text/javascript; charset=utf-8'),'/ui/workspace.css':(ROOT/'cj/ui/workspace.css','text/css; charset=utf-8'),'/ui/workspace.js':(ROOT/'cj/ui/workspace.js','text/javascript; charset=utf-8'),'/ui/qca-logo.png':(ROOT/'Marca QCA .png','image/png')}
 @lru_cache(maxsize=12)
 def asset_bytes(path,mtime):return Path(path).read_bytes()
 def read(path):return asset_bytes(str(path),path.stat().st_mtime_ns)
@@ -23,8 +23,9 @@ def shell(page,user,people):
  if people:commands.append({'id':'iqn','title':'IQN','url':'/resultados-cj?module=iqn','description':'Indicadores de qualidade do núcleo'})
  config={'commands':commands,'module':module,'title':title,'name':name,'email':email,'navigation':[{'id':k,'title':label,'url':url,'description':desc} for k,label,url,icon,desc in nav]}
  e=lambda s:html.escape(str(s),quote=True)
- links=''.join('<a class="ws-nav-link'+(' is-current' if k==('nac' if module=='gol' else module) else '')+'" href="'+e(url)+'" data-ws-link="'+k+'"'+(' aria-current="page"' if k==('nac' if module=='gol' else module) else '')+'><span class="ws-icon" data-ws-icon="'+icon+'" aria-hidden="true"></span><span>'+e(label)+'</span></a>' for k,label,url,icon,desc in nav)
- return '''<a id="wsSkip" href="#workspace-main">Pular para o conteúdo</a><div id="wsShade" hidden></div><aside id="wsRail" aria-label="Navegação da Central"><a class="ws-brand" href="/central"><span class="ws-brand-mark">CJ<span></span></span><span><b>Central de Iniciativas</b><small>CONTROLADORIA JURÍDICA · QCA</small></span></a><div class="ws-rail-label">SEU ESPAÇO DE TRABALHO</div><nav id="wsNavigation" aria-label="Módulos">'''+links+'''</nav><div class="ws-rail-note"><span class="ws-rail-dot"></span><div><b>Informação que conecta.</b><span>Uma rotina mais simples, juntos.</span></div></div></aside><div id="wsTopbar"><button id="wsMenu" type="button" aria-label="Abrir navegação" aria-controls="wsRail" aria-expanded="false"><span data-ws-icon="menu" aria-hidden="true"></span></button><div class="ws-location"><small>CENTRAL CJ <span>/</span> <span id="wsBreadcrumb">'''+e(title)+'''</span></small><b id="wsPageTitle">'''+e(title)+'''</b></div><button type="button" id="wsQuickOpen"><span data-ws-icon="search" aria-hidden="true"></span><span>Ir para um módulo</span><kbd>Ctrl K</kbd></button><a id="wsUser" href="/central#perfil" title="Meu perfil"><span class="ws-avatar">'''+e(initials)+'''</span><span><b>'''+e(name)+'''</b><small>'''+e(email)+'''</small></span></a><button id="wsLogout" type="button" aria-label="Sair da Central" title="Sair da Central"><span data-ws-icon="logout" aria-hidden="true"></span><span>Sair</span></button></div><div id="wsNavigationProgress" role="status" aria-live="polite" hidden><i></i><span>Abrindo módulo…</span></div><div id="wsConnection" role="status" hidden>Você está sem conexão. As alterações precisam do servidor para ser salvas.</div><dialog id="wsQuickDialog" aria-labelledby="wsQuickTitle"><div class="ws-quick-head"><div><small>NAVEGAÇÃO RÁPIDA</small><h2 id="wsQuickTitle">Aonde vamos?</h2></div><button id="wsQuickClose" type="button" aria-label="Fechar busca">×</button></div><label class="ws-quick-search"><span data-ws-icon="search" aria-hidden="true"></span><input id="wsQuickSearch" type="search" autocomplete="off" placeholder="Busque um módulo: RAI, férias, POPs…" aria-label="Buscar módulo"></label><div id="wsQuickResults"></div><p class="ws-quick-tip">Use ↑ ↓ para navegar, Enter para abrir e Esc para fechar.</p></dialog><script type="application/json" id="wsConfig">'''+safe_json(config)+'</script>'
+ photo=user.get('_workspace_photo','');avatar=('<img src="'+e(photo)+'" alt="" loading="eager">' if photo else '')+'<span>'+e(initials)+'</span>'
+ links=''.join('<a class="ws-nav-link'+(' is-current' if k==('nac' if module in ('gol','mutirao') else module) else '')+'" href="'+e(url)+'" title="'+e(label)+'" aria-label="'+e(label)+'" data-ws-link="'+k+'"'+(' aria-current="page"' if k==('nac' if module in ('gol','mutirao') else module) else '')+'><span class="ws-icon" data-ws-icon="'+icon+'" aria-hidden="true"></span><span>'+e(label)+'</span></a>' for k,label,url,icon,desc in nav)
+ return '''<a id="wsSkip" href="#workspace-main">Pular para o conteúdo</a><div id="wsShade" hidden></div><aside id="wsRail" aria-label="Navegação da Central"><a class="ws-brand" href="/central"><span class="ws-brand-mark">CJ<span></span></span><span><b>Central de Iniciativas</b><small>CONTROLADORIA JURÍDICA · QCA</small></span></a><div class="ws-rail-label">SEU ESPAÇO DE TRABALHO</div><nav id="wsNavigation" aria-label="Módulos">'''+links+'''</nav><div class="ws-rail-note"><span class="ws-rail-dot"></span><div><b>Informação que conecta.</b><span>Uma rotina mais simples, juntos.</span></div></div></aside><div id="wsTopbar"><button id="wsMenu" type="button" aria-label="Abrir navegação" aria-controls="wsRail" aria-expanded="false"><span data-ws-icon="menu" aria-hidden="true"></span></button><div class="ws-location"><small>CENTRAL CJ <span>/</span> <span id="wsBreadcrumb">'''+e(title)+'''</span></small><b id="wsPageTitle">'''+e(title)+'''</b></div><button type="button" id="wsQuickOpen"><span data-ws-icon="search" aria-hidden="true"></span><span>Ir para um módulo</span><kbd>Ctrl K</kbd></button><a id="wsUser" href="/central#perfil" title="Meu perfil"><span class="ws-avatar">'''+avatar+'''</span><span><b>'''+e(name)+'''</b><small>'''+e(email)+'''</small></span></a><button id="wsLogout" type="button" aria-label="Sair da Central" title="Sair da Central"><span data-ws-icon="logout" aria-hidden="true"></span><span>Sair</span></button></div><div id="wsNavigationProgress" role="status" aria-live="polite" hidden><i></i><span>Abrindo módulo…</span></div><div id="wsConnection" role="status" hidden>Você está sem conexão. As alterações precisam do servidor para ser salvas.</div><dialog id="wsQuickDialog" aria-labelledby="wsQuickTitle"><div class="ws-quick-head"><div><small>NAVEGAÇÃO RÁPIDA</small><h2 id="wsQuickTitle">Aonde vamos?</h2></div><button id="wsQuickClose" type="button" aria-label="Fechar busca">×</button></div><label class="ws-quick-search"><span data-ws-icon="search" aria-hidden="true"></span><input id="wsQuickSearch" type="search" autocomplete="off" placeholder="Busque um módulo: RAI, férias, POPs…" aria-label="Buscar módulo"></label><div id="wsQuickResults"></div><p class="ws-quick-tip">Use ↑ ↓ para navegar, Enter para abrir e Esc para fechar.</p></dialog><script type="application/json" id="wsConfig">'''+safe_json(config)+'</script>'
 def presentation_notice(raw):
  text=raw.decode('utf-8')
  message='<section id="wsInstallNotice" role="status" style="margin:16px;padding:16px;border:1px solid #dccbe9;border-radius:12px;background:#faf6ff;color:#503268;font:14px Segoe UI,Arial,sans-serif"><b>A atualização visual ainda está incompleta.</b> Os módulos continuam disponíveis com o visual anterior. <a href="/central">Voltar à Central</a></section>'
@@ -52,7 +53,11 @@ def decorate(raw,page,user,people):
  except OSError:
   logging.warning('cj/ui/network.js ausente; mantendo a navegação sem a otimização opcional de consultas.')
   network=''
- if network:text=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<script data-cj-network>'+network+'</script>',text,count=1,flags=re.I)
+ head=''
+ if network:head+='<script data-cj-network>'+network+'</script>'
+ try:head+='<script data-cj-activity>'+read(ROOT/'cj/ui/activity.js').decode()+'</script><script data-cj-loading>'+read(ROOT/'cj/loading.js').decode()+'</script>'
+ except OSError:logging.warning('Carregamento global indisponível; envie cj/ui/activity.js e cj/loading.js.')
+ if head:text=re.sub(r'<head\b[^>]*>',lambda m:m[0]+head,text,count=1,flags=re.I)
  module=page[0];text=re.sub(r'<html\b',lambda m:m[0]+' data-cj-shell="true" data-cj-module="'+module+'"',text,count=1,flags=re.I)
  def main(m):
   tag=m[0]
@@ -81,7 +86,27 @@ def application(env,start,base,server):
   tag='"'+hashlib.sha256(raw).hexdigest()+'"';headers=[('Content-Type',mime),('Cache-Control','public, max-age=3600'),('ETag',tag),('X-Content-Type-Options','nosniff')]
   if env.get('HTTP_IF_NONE_MATCH')==tag:start('304 Not Modified',headers);return []
   start('200 OK',headers+[('Content-Length',str(len(raw)))]);return [] if method=='HEAD' else [raw]
- if canonical not in PAGES:return base(env,start)
+ if canonical not in PAGES:
+  # Login/credentials share feedback and loading, without adding the module rail.
+  if canonical not in ('/','/index.html','/carregando','/login.html','/credenciais.html') or method!='GET':return base(env,start)
+  captured={}
+  def capture_plain(status,headers,exc_info=None):captured.update(status=status,headers=headers)
+  result=base(env,capture_plain)
+  try:raw=b''.join(result)
+  finally:
+   if hasattr(result,'close'):result.close()
+  headers=captured['headers'];is_html=any(k.lower()=='content-type' and 'text/html' in v for k,v in headers)
+  if captured['status'].startswith('200 ') and is_html:
+   zipped=any(k.lower()=='content-encoding' and v=='gzip' for k,v in headers)
+   if zipped:raw=gzip.decompress(raw)
+   try:
+    activity=read(ROOT/'cj/ui/activity.js').decode();tag=version(ROOT/'cj/ui/workspace.css')
+    text=raw.decode();text=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<link rel="stylesheet" href="/ui/workspace.css?v='+tag+'"><script data-cj-activity>'+activity+'</script>',text,count=1,flags=re.I);raw=text.encode()
+   except OSError:logging.warning('Carregamento compartilhado de login indisponível.')
+   if zipped:raw=gzip.compress(raw,compresslevel=3)
+   headers=[(k,v.replace("style-src 'unsafe-inline'","style-src 'self' 'unsafe-inline'")) if k.lower()=='content-security-policy' else (k,v) for k,v in headers]
+  headers=[(k,v) for k,v in headers if k.lower() not in ('content-length','etag')]+[('Content-Length',str(len(raw)))]
+  start(captured['status'],headers);return [raw]
  captured={}
  def capture(status,headers,exc_info=None):captured.update(status=status,headers=headers)
  if canonical=='/ferias':
@@ -104,7 +129,11 @@ def application(env,start,base,server):
   scope,token=fast_db.begin(server,method)
   try:
    identity=server.sso_auth.current(env,server.connect)
-   if identity:body=decorate(body,PAGES[canonical],identity,module_permissions.can_view(identity,server.connect,'pessoas'))
+   if identity:
+    import nac_people
+    with server.connect() as db:photo=nac_people.photos(db,[identity['email']]).get(identity['email'],'')
+    identity={**identity,'_workspace_photo':photo}
+    body=decorate(body,PAGES[canonical],identity,module_permissions.can_view(identity,server.connect,'pessoas'))
   finally:fast_db.end(scope,token)
   headers=[(k,v) for k,v in headers if k.lower() not in ('content-length','content-encoding','etag','content-md5')]
   # Permit only this origin's two presentation assets in existing inline-only policies.

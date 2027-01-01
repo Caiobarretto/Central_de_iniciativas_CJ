@@ -63,7 +63,15 @@ def catalog(connect,q):
   rows=c.execute("SELECT p.id,p.name,p.kind,p.oab,p.version,(SELECT COUNT(*) FROM nac_contacts_points x WHERE x.person_id=p.id),(SELECT COUNT(*) FROM nac_contacts_points x WHERE x.person_id=p.id AND x.outcome IN ('responded','confirmed')),(SELECT COUNT(*) FROM nac_contacts_points x WHERE x.person_id=p.id AND x.outcome IN ('wrong_number','blocked')),(SELECT MAX(x.assessed) FROM nac_contacts_points x WHERE x.person_id=p.id) FROM nac_contacts_people p"+where+' ORDER BY CASE WHEN p.kind=\'unknown\' THEN 1 ELSE 0 END,p.search,p.id LIMIT 24 OFFSET ?',(*params,offset)).fetchall()
   stats=dict(zip(('people','lawyers','pending'),c.execute("SELECT COUNT(*),SUM(CASE WHEN kind='lawyer' THEN 1 ELSE 0 END),SUM(CASE WHEN kind IN ('unknown','pending','lawyer_hint') THEN 1 ELSE 0 END) FROM nac_contacts_people").fetchone()))
   stats.update(dict(zip(('points','compatible','positive','avoid','noResponse'),c.execute("SELECT COUNT(*),SUM(CASE WHEN quality='compatible' THEN 1 ELSE 0 END),SUM(CASE WHEN outcome IN ('confirmed','responded') THEN 1 ELSE 0 END),SUM(CASE WHEN outcome IN ('blocked','wrong_number') THEN 1 ELSE 0 END),SUM(CASE WHEN outcome='no_response' THEN 1 ELSE 0 END) FROM nac_contacts_points").fetchone())));stats['sourceRows']=c.execute('SELECT COUNT(*) FROM nac_contacts_sources').fetchone()[0]
- return {'revision':revision,'total':total,'offset':offset,'limit':24,'items':[dict(zip(('id','name','kind','oab','version','points','positive','avoid','assessed'),r)) for r in rows],'stats':{k:v or 0 for k,v in stats.items()}}
+ phone_previews={};negative_counts={}
+ with connect() as c:
+  ids=[r[0] for r in rows]
+  if ids:
+   phones=c.execute('SELECT person_id,number,raw,outcome FROM nac_contacts_points WHERE person_id IN ('+','.join('?' for _ in ids)+') ORDER BY assessed DESC,created,id',tuple(ids)).fetchall()
+   for pid,number,raw,outcome in phones:
+    phone_previews.setdefault(pid,[]).append({'number':number or raw,'outcome':outcome})
+    if outcome in ('no_response','wrong_number','blocked'):negative_counts[pid]=negative_counts.get(pid,0)+1
+ return {'revision':revision,'total':total,'offset':offset,'limit':24,'items':[{**dict(zip(('id','name','kind','oab','version','points','positive','avoid','assessed'),r)),'phones':phone_previews.get(r[0],[])[:4],'morePhones':max(0,len(phone_previews.get(r[0],[]))-4),'negative':negative_counts.get(r[0],0)} for r in rows],'stats':{k:v or 0 for k,v in stats.items()}}
 def detail(connect,id,source_offset=0):
  with connect() as c:
   person=record(c,id);points=[]

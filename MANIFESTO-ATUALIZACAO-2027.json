@@ -1,0 +1,94 @@
+{
+  "baseCommit": "9888bca",
+  "date": "2027-01-01",
+  "changedFiles": [
+    {
+      "path": "agenda_nac/app.js",
+      "sha256": "e9c2fd8c02571a03714a62a9f0c3f294b18e61c08f155b110eca03b8dec2974f"
+    },
+    {
+      "path": "agenda_nac/style.css",
+      "sha256": "92a4a5dab9abd5ab8a6fa6c19779f100354af92dfa7287393b7ccbf5f862ab7d"
+    },
+    {
+      "path": "cj/loading.js",
+      "sha256": "f2f6aacedf6ecec7273bed3f0ed132a6a14da6ee8a5728985d376b19b750dde1"
+    },
+    {
+      "path": "cj/ui/activity.js",
+      "sha256": "64471ac7bd757476d4f56181aa9424c7d0aa499f3baf461b241e70a3f7766d29"
+    },
+    {
+      "path": "cj/ui/workspace.css",
+      "sha256": "9a686aa9e9a8c8c96c51b8775797db4b39381bbe13e270501bb8cda7cd5ac91e"
+    },
+    {
+      "path": "cj/ui/workspace.js",
+      "sha256": "225d002ac5e99c45d3d101e4570c8caad79200eca51f7c5ccc4f0b1fa81e2e95"
+    },
+    {
+      "path": "nac/gol_campaign.json",
+      "sha256": "e4c927c3191ac623f6ff5e8bfee2fa6f81fc91b2510b260b1974f89432e3eb93"
+    },
+    {
+      "path": "nac/mutirao.css",
+      "sha256": "86da3141eef51b9d8392cd845b746fdf5ff5193ccec007165cec45b26206c9bc"
+    },
+    {
+      "path": "nac/mutirao.html",
+      "sha256": "d2560e6acd51b240748044f037bf9bec11052533cf3804a44e756eb042cc2db2"
+    },
+    {
+      "path": "nac/mutirao.js",
+      "sha256": "8330ecfbd3ce8f82e3e18e26a7a218252b342ebc765fcc9f5d76888530a52871"
+    },
+    {
+      "path": "nac/painel.html",
+      "sha256": "1774705c381557dfef4eb0fd1d975d8ecc487a858d8eb33de6aa060f56f52782"
+    },
+    {
+      "path": "nac_addon.py",
+      "sha256": "67851ace9a2458c12bc1b473302ec5f9f0a78e67a681790c55f62767abf34490"
+    },
+    {
+      "path": "nac_campaign.py",
+      "sha256": "bd150417488ce3a7bb275c3ab6155e2a416996893ccf97213d8dafccc10a5efc"
+    },
+    {
+      "path": "nac_contacts.py",
+      "sha256": "b9c675764bf7dc504f8a7707426fcb33418db6b1504f056648092b1fd4db7d8f"
+    },
+    {
+      "path": "nac_entry.py",
+      "sha256": "9fa22d9e4e0f5377617247a03dbdecb9d30a03b92c18eead2da7a296c035523d"
+    },
+    {
+      "path": "nac_report.py",
+      "sha256": "8710ec4ccd78ba9f74bb8f713afa4dd9b537c48e1edab52decd159bb1dbf7962"
+    },
+    {
+      "path": "pops/app.js",
+      "sha256": "62b9b117621516af997225ea4fc76a2fa42465fb9144c8c48c853f2251852283"
+    },
+    {
+      "path": "pops_store.py",
+      "sha256": "4a64a852a4681dd3cfe128d35cbd787d68a9ca8ec0cb7e0357e4ddf4e0bd3622"
+    },
+    {
+      "path": "workspace_ui.py",
+      "sha256": "4c95368e2e69b465e8b6e86382dbea50b0dba96e3064a1b1aa17d2b8d93fcdaa"
+    }
+  ],
+  "permissionsFilesUnchanged": [
+    "admin_access.py",
+    "module_permissions.py",
+    "access_auth.py",
+    "profile_auth.py",
+    "sso_auth.py",
+    "users_directory.py",
+    "server.py"
+  ],
+  "automatedTests": 46,
+  "browserTestSuite": "passed; no unhandled JavaScript errors or HTTP 5xx",
+  "productionDeployed": false
+}

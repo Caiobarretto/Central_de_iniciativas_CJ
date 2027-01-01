@@ -22,6 +22,7 @@ def setup(connect):
         c.execute('CREATE TABLE IF NOT EXISTS nac_goals (month TEXT PRIMARY KEY,target INTEGER NOT NULL)')
         import nac_report
         nac_report.setup(c)
+        c.execute('CREATE TABLE IF NOT EXISTS nac_campaign_options (id TEXT PRIMARY KEY,goal INTEGER NOT NULL,actor TEXT NOT NULL,updated DOUBLE PRECISION NOT NULL)')
         c.execute('CREATE TABLE IF NOT EXISTS nac_campaign_settings (id TEXT PRIMARY KEY,registration_open INTEGER NOT NULL,actor TEXT NOT NULL,updated DOUBLE PRECISION NOT NULL)')
     import nac_people
     nac_people.setup(connect)
@@ -79,7 +80,7 @@ def agreement(connect,identity,admin,data):
         if data['campaign']!=nac_campaign.config()['id']:raise ValueError('Campanha inválida.')
         if action=='create' and not nac_campaign.metadata(connect)['registrationOpen']:return 403,{'error':'Os registros da campanha estão encerrados. Peça ao admin NAC para reabrir.'}
         people={p['email']:p for p in nac_campaign.participants(connect)}
-        if action!='cancel' and (not isinstance(data.get('date'),str) or not nac_campaign.is_gol(data.get('client',''))):raise ValueError('Informe GOL e a data real do fechamento.')
+        if action!='cancel' and (not isinstance(data.get('date'),str) or not str(data.get('client','')).strip()):raise ValueError('Informe o cliente e a data real do fechamento.')
     if action!='create' and not admin:return 403,{'error':'Apenas o admin pode corrigir ou cancelar registros.'}
     if action=='create' and not admin:email=identity['email']
     if action!='cancel':
@@ -105,7 +106,7 @@ def agreement(connect,identity,admin,data):
             identifier=secrets.token_urlsafe(20)
         else:
             identifier=text_field(data,'id',100)
-            if data.get('campaign') and identifier not in {r['id'] for r in nac_campaign.saved(c)}:return 403,{'error':'Registro fora do mutirão GOL.'}
+            if data.get('campaign') and identifier not in {r['id'] for r in nac_campaign.saved(c)}:return 403,{'error':'Registro fora do mutirão.'}
             old=c.execute('SELECT active,updated FROM nac_agreements WHERE id=?',(identifier,)).fetchone()
             if not old:return 404,{'error':'Registro não encontrado.'}
             if not old[0]:return 409,{'error':'Este registro já foi cancelado.'}
@@ -121,7 +122,7 @@ def agreement(connect,identity,admin,data):
             previous=c.execute('SELECT data FROM nac_details WHERE agreement_id=?',(identifier,)).fetchone()
             extra=json.loads(previous[0]) if previous else {}
             extra.update(campaignId=data['campaign'],filledDate=closed,client=client)
-            extra.setdefault('source','manual-campaign');extra.setdefault('responsible',people[email]['name'])
+            extra.setdefault('source','manual-campaign');extra['responsible']=people[email]['name']
             c.execute('INSERT INTO nac_details VALUES (?,?) ON CONFLICT (agreement_id) DO UPDATE SET data=excluded.data',(identifier,json.dumps(extra,ensure_ascii=False,sort_keys=True)))
         c.execute('UPDATE nac_meta SET revision=? WHERE id=1',(revision+1,))
     return 200,{'ok':True,'id':identifier,'revision':revision+1}
@@ -134,7 +135,7 @@ def application(env,start,server):
     try:
         identity=server.sso_auth.current(env,server.connect)
         if not identity:
-            if path in ('/nac','/nac/','/nac/gol'):return reply(302,extra=[('Location','/')])
+            if path in ('/nac','/nac/','/nac/gol','/nac/mutirao'):return reply(302,extra=[('Location','/')])
             return reply(401,{'error':'Entre na Central para acessar o painel NAC.'})
         admin_session=server.session(env);admin=bool(admin_session)
         if path=='/api/nac/campaign' and method=='GET':
@@ -147,14 +148,14 @@ def application(env,start,server):
             if not asset:return reply(404)
             raw,mime,headers=asset
             return reply(200,body=raw,mime=mime,extra=headers)
-        if path in ('/nac','/nac/','/nac/gol'):
+        if path in ('/nac','/nac/','/nac/gol','/nac/mutirao'):
             if method!='GET':return reply(405)
             campaign=parse_qs(env.get('QUERY_STRING','')).get('campaign',[''])[0]
-            if path!='/nac/gol' and campaign=='gol-20261106':return reply(302,extra=[('Location','/nac/gol')])
-            if path=='/nac/gol':
+            if path in ('/nac','/nac/') and campaign=='gol-20261106':return reply(302,extra=[('Location','/nac/mutirao')])
+            if path in ('/nac/gol','/nac/mutirao'):
                 import nac_campaign
-                page=(ROOT/'nac'/'gol.html').read_text(encoding='utf-8')
-                page=page.replace('"__GOL_SERVER_CONFIG__"',json.dumps(nac_campaign.metadata(server.connect),ensure_ascii=True).replace('<','\u003c'))
+                page=(ROOT/'nac'/'mutirao.html').read_text(encoding='utf-8').replace('/*__MUTIRAO_CSS__*/',(ROOT/'nac'/'mutirao.css').read_text()).replace('/*__MUTIRAO_JS__*/',(ROOT/'nac'/'mutirao.js').read_text())
+                page=page.replace('"__MUTIRAO_SERVER_CONFIG__"',json.dumps(nac_campaign.metadata(server.connect),ensure_ascii=True).replace('<','\u003c'))
                 return reply(200,body=page.encode(),mime='text/html; charset=utf-8')
             return reply(200,body=(ROOT/'nac'/'painel.html').read_bytes(),mime='text/html; charset=utf-8')
         if path=='/api/nac/template':
@@ -361,7 +362,7 @@ def import_agreements(connect,identity,admin,data):
             if data['campaign']!=nac_campaign.config()['id']:raise ValueError('Campanha inválida.')
             nac_campaign.scope_import(plan,c)
         if action=='preview':return 200,plan
-        if data.get('campaign') and data.get('confirmCampaign') is not True:return 409,{'error':'Analise novamente e confirme o recorte do mutirão GOL.'}
+        if data.get('campaign') and data.get('confirmCampaign') is not True:return 409,{'error':'Analise novamente e confirme o recorte mensal do mutirão.'}
         if data.get('replaceMonths') is not True or type(data.get('revision')) is not int or data['revision']!=revision:
             return 409,{'error':'Analise a planilha novamente e confirme a substituição somente dos meses indicados.'}
         return nac_report.commit(c,identity,plan)

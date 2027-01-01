@@ -224,12 +224,12 @@ def mutate(connect,user,admin,p):
   elif action in ('approve','return'):
    require(access['review'] and doc['working']==v['id'] and v['status']=='review' and not doc['archived'],'Não existe uma versão em revisão disponível para você.')
    note=text(p.get('note',''),3000)
-   if len(note)<10:raise Problem('Registre a conclusão da revisão com pelo menos 10 caracteres.')
+   if action!='approve' and len(note)<10:raise Problem('Registre o motivo da devolução com pelo menos 10 caracteres.')
    if action=='approve':
     validate(v['content'],c,pop,True)
     require(p.get('contentChecked') is True and p.get('imagesChecked') is True and p.get('metadataChecked') is True,'Confirme as três verificações antes de aprovar.',400)
     if v['author']==user['email']:
-     require(user['email'].lower()==module_permissions.OWNER and p.get('ownerException') is True and len(note)>=30,'O autor não aprova a própria versão. Designe outro revisor. O admin principal pode registrar uma exceção justificada (mínimo de 30 caracteres).')
+     require(user['email'].lower()==module_permissions.OWNER and p.get('ownerException') is True,'O autor não aprova a própria versão. Designe outro revisor. O admin principal pode confirmar a exceção à revisão por outra pessoa.')
     if doc['published']:c.execute('UPDATE cj_pops_versions SET status=? WHERE id=?',('superseded',doc['published']))
     c.execute('UPDATE cj_pops_versions SET status=?,reviewer=?,reviewed=?,comment=? WHERE id=?',('published',user['email'],time.time(),note,v['id']));c.execute('UPDATE cj_pops_documents SET published_id=?,working_id=NULL WHERE id=?',(v['id'],pop));audit(c,pop,user['email'],'published',{'version':v['number'],'note':note,'selfApprovalException':v['author']==user['email']})
    else:

@@ -78,23 +78,39 @@ def commit(c,identity,plan):
     # Caller holds the NAC lock; validation, backup and replacement share one transaction.
     if plan['errors']:return 400,{'error':'Corrija as linhas inválidas. A base anterior foi preservada.',**plan}
     if not plan['valid']:return 400,{'error':'A planilha não contém acordos válidos. A base anterior foi preservada.'}
-    now=time.time();agreements=[];details=[]
+    now=time.time();agreements=[];details=[];links=[]
+    # Keep campaign membership when the main monthly report refreshes the same cases.
+    memberships={}
+    if not plan.get('campaign'):
+        import nac_campaign
+        memberships={(norm(r['reference']),r['date'][:7]):nac_campaign.config()['id'] for r in nac_campaign.saved(c) if r['reference']}
     for r in plan['valid']:
+        extra=dict(r.get('extra',{}));membership=memberships.get((norm(r['reference']),r['date'][:7]))
+        if membership:extra['campaignId']=membership
+        linked=plan.get('linkedAgreements',{}).get(r['reference']) if plan.get('campaign') else None
+        if linked:
+            previous=c.execute('SELECT data FROM nac_details WHERE agreement_id=?',(linked,)).fetchone()
+            before=json.loads(previous[0]) if previous else {};extra={**before,**extra,'client':r['client'],'filledDate':r['date'],'responsible':r['name']}
+            links.append((r,linked,extra));continue
         identifier=secrets.token_urlsafe(20)
         agreements.append((identifier,r['email'],r['name'],r['date'],r['reference'],r['client'],r['note'],identity['email'],now,now,1,'import-'+identifier))
-        if 'extra' in r:details.append((identifier,json.dumps(r['extra'],ensure_ascii=False,sort_keys=True)))
+        if extra:details.append((identifier,json.dumps(extra,ensure_ascii=False,sort_keys=True)))
     save_backup(c,identity,plan['revision'])
     months=plan['months']
     # Exact year/month scope; details are removed only for the affected agreements.
     if plan.get('campaign'):
         import nac_campaign
         for row in nac_campaign.saved(c):
+            if row['date'][:7] not in months:continue
             c.execute('DELETE FROM nac_details WHERE agreement_id=?',(row['id'],))
             c.execute('DELETE FROM nac_agreements WHERE id=?',(row['id'],))
     else:
         for month in months:
             c.execute('DELETE FROM nac_details WHERE agreement_id IN (SELECT id FROM nac_agreements WHERE closed LIKE ?)',(month+'-%',))
             c.execute('DELETE FROM nac_agreements WHERE closed LIKE ?',(month+'-%',))
+    for r,identifier,extra in links:
+        c.execute('UPDATE nac_agreements SET email=?,name=?,closed=?,reference=?,client=?,note=?,updated=? WHERE id=?',(r['email'],r['name'],r['date'],r['reference'],r['client'],r['note'],now,identifier))
+        c.execute('INSERT INTO nac_details VALUES (?,?) ON CONFLICT (agreement_id) DO UPDATE SET data=excluded.data',(identifier,json.dumps(extra,ensure_ascii=False,sort_keys=True)))
     for start in range(0,len(agreements),50):
         batch=agreements[start:start+50]
         c.execute('INSERT INTO nac_agreements VALUES '+','.join(['('+','.join(['?']*12)+')']*len(batch)),tuple(v for row in batch for v in row))
@@ -102,7 +118,7 @@ def commit(c,identity,plan):
         batch=details[start:start+100]
         c.execute('INSERT INTO nac_details VALUES '+','.join(['(?,?)']*len(batch)),tuple(v for row in batch for v in row))
     c.execute('UPDATE nac_meta SET revision=revision+1 WHERE id=1')
-    return 200,{'ok':True,'mode':plan['mode'],'months':plan['months'],'preserved':plan['preservedCount'],'imported':len(agreements),'total':len(agreements),'removed':plan['removedCount'],'skipped':len(plan['duplicates']),'revision':plan['revision']+1}
+    return 200,{'ok':True,'mode':plan['mode'],'months':plan['months'],'preserved':plan['preservedCount'],'imported':len(agreements)+len(links),'linked':len(links),'total':len(agreements)+len(links),'removed':plan['removedCount'],'skipped':len(plan['duplicates']),'revision':plan['revision']+1}
 
 def save_backup(c,identity,revision):
     backup={'agreements':[list(r) for r in c.execute('SELECT * FROM nac_agreements').fetchall()],
@@ -151,7 +167,9 @@ def dashboard(connect,month,participant='',client='',campaign=''):
     if campaign:
         if campaign!=nac_campaign.config()['id']:raise ValueError('Campanha inválida.')
         allowed.update({p['email']:p['name'] for p in nac_campaign.participants(connect)})
+    campaign_ids=None
     if campaign:
+        with connect() as c:campaign_ids={r['id'] for r in nac_campaign.saved(c)}
         allowed.update({p['email']:p['name'] for p in reporting_roster(connect)})
         allowed.update({p['email']:p['name'] for p in nac_campaign.participants(connect)})
         with connect() as c:
@@ -160,10 +178,10 @@ def dashboard(connect,month,participant='',client='',campaign=''):
     for r in rows:
         extra=json.loads(r[6]) if r[6] else {}
         if campaign:
-            key=nac_campaign.alias_name(extra.get('responsible',r[2]),allowed) or r[1]
+            key=r[1] if r[1] in allowed else nac_campaign.alias_name(extra.get('responsible',r[2]),allowed) or r[1]
             if key!=r[1]:r=(r[0],key,*r[2:])
         if r[1] not in allowed:continue
-        if campaign and (not nac_campaign.is_gol(r[5],extra) or not (r[3]==nac_campaign.config()['date'] or extra.get('campaignId')==campaign)):continue
+        if campaign and r[0] not in campaign_ids:continue
         records.append({'id':r[0],'email':r[1],'name':allowed[r[1]],'date':r[3],'reference':r[4],'client':r[5],**extra})
     clients=sorted({r['client'] for r in records if r.get('client')})
     records=[r for r in records if (not participant or r['email']==participant) and (not client or r['client']==client)]
